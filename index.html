@@ -220,7 +220,7 @@
                 <button onclick="limpiarPin()" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-slate-400 text-xs font-bold py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all">CLR</button>
             </div>
 
-            <p id="pin-error" class="text-xs text-rose-400 hidden font-semibold">PIN incorrecto (Admin: 03** / Made: 28**)</p>
+            <p id="pin-error" class="text-xs text-rose-400 hidden font-semibold">PIN incorrecto (Admin: 0328 / Usuario: 2803)</p>
         </div>
     </div>
 
@@ -457,7 +457,7 @@
         </main>
     </div>
 
-    <!-- MODAL EDITAR COMPROBANTE COMÚN (SUMA CERO + REASIGNACIÓN POR DELTA) -->
+    <!-- MODAL EDITAR COMPROBANTE (SUMA CERO + REASIGNACIÓN POR DELTA) -->
     <div id="modal-editar-comprobante" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
         <div class="fintech-card rounded-3xl p-6 max-w-xl w-full shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b border-[var(--card-border)] pb-3">
@@ -957,11 +957,20 @@
             // 2. CÁLCULO OBJETIVO DEL RITMO DE CIERRE DE MES VS. CUMPLIMIENTO DEL ROL ACTIVO
             const totalEstimadoRol = itemsRol.reduce((acc, i) => acc + (Number(i.monto_estimado) || 0), 0);
             const totalReunidoRol = itemsRol.reduce((acc, i) => acc + (Number(i.monto_ejecutado) || 0), 0);
-            const totalPagadoRol = itemsRol.reduce((acc, i) => acc + (Number(i.monto_pagado) || 0), 0);
+
+            const faltantePorReunir = itemsRol.reduce((acc, i) => {
+                const est = Number(i.monto_estimado) || 0;
+                const dis = Number(i.monto_ejecutado) || 0;
+                return acc + Math.max(0, est - dis);
+            }, 0);
+
+            const saldoPorEjecutar = itemsRol.reduce((acc, i) => {
+                const dis = Number(i.monto_ejecutado) || 0;
+                const pag = Number(i.monto_pagado) || 0;
+                return acc + Math.max(0, dis - pag);
+            }, 0);
 
             const pctCumplimientoRol = totalEstimadoRol > 0 ? Math.min(Math.round((totalReunidoRol / totalEstimadoRol) * 100), 100) : 0;
-            const faltantePorReunir = Math.max(0, totalEstimadoRol - totalReunidoRol);
-            const saldoPorEjecutar = Math.max(0, totalReunidoRol - totalPagadoRol);
 
             const hoy = new Date();
             const diaActual = hoy.getDate();
@@ -976,7 +985,7 @@
                 estadoRitmoEl.innerText = `Sin meta estimada en ${nombreRolCorto}`;
                 estadoRitmoEl.className = 'text-sm font-black text-[var(--text-muted)] mt-1.5 leading-snug';
                 detalleRitmoEl.innerText = `Día ${diaActual}/${diasEnMes} (${diasRestantes} días restantes). Agrega ítems con monto estimado para medir el ritmo.`;
-            } else if (pctCumplimientoRol >= 100) {
+            } else if (faltantePorReunir === 0) {
                 estadoRitmoEl.innerText = `${nombreRolCorto} al 100% cubierto`;
                 estadoRitmoEl.className = 'text-sm font-black text-emerald-400 mt-1.5 leading-snug';
                 detalleRitmoEl.innerText = `Meta reunida por completo con ${diasRestantes} días por delante; revisa ejecuciones pendientes.`;
@@ -1584,6 +1593,148 @@
             await cargarPresupuestos();
         }
 
+        function esItemYaPagadoOCompletado(item) {
+            const est = Number(item.monto_estimado) || 0;
+            const dis = Number(item.monto_ejecutado) || 0;
+            const pag = Number(item.monto_pagado) || 0;
+            if (est > 0 && pag >= est) return true;
+            if (est > 0 && dis >= est && pag >= est) return true;
+            return false;
+        }
+
+        function esItemAhorro(item) {
+            const prio = Number(item.prioridad || 1);
+            const c = String(item.concepto || '').toLowerCase();
+            return prio >= 3 || c.includes('ahorro');
+        }
+
+        function pesoUrgenciaFecha(item) {
+            const hoyDia = new Date().getDate();
+            const diaLim = Math.min(31, Math.max(1, Number(item.dia_limite) || 30));
+            // Si ya pasó o vence en los próximos 5 días, mayor urgencia; 15, 22 y 30 quedan bien ponderados
+            if (diaLim <= hoyDia) {
+                return 100 + (31 - (hoyDia - diaLim));
+            }
+            const distancia = diaLim - hoyDia;
+            if (distancia <= 5) return 85 - distancia;
+            if (distancia <= 12) return 60 - distancia;
+            return Math.max(10, 40 - distancia);
+        }
+
+        function ordenarItemsInteligentes(items) {
+            return [...items].sort((a, b) => {
+                const ahA = esItemAhorro(a) ? 1 : 0;
+                const ahB = esItemAhorro(b) ? 1 : 0;
+                if (ahA !== ahB) return ahA - ahB; // Ahorro / prioridad 3 siempre al final
+
+                const prioA = Number(a.prioridad || 1);
+                const prioB = Number(b.prioridad || 1);
+                if (prioA !== prioB) return prioA - prioB;
+
+                const urgA = pesoUrgenciaFecha(a);
+                const urgB = pesoUrgenciaFecha(b);
+                if (urgA !== urgB) return urgB - urgA;
+
+                return (Number(a.dia_limite) || 30) - (Number(b.dia_limite) || 30);
+            });
+        }
+
+        // Reparte un monto dentro de un conjunto de ítems equilibrando urgencia de fechas y evitando que un solo ítem absorba todo
+        async function repartirEquilibradoEnConjunto({ montoAsignado, itemsConjunto, rolEtiqueta, conceptoPrefijo, etiquetaDestino, fechaStr, logDistribucion, aplicarEnDb }) {
+            let restante = Math.max(0, Math.round(montoAsignado));
+            if (restante <= 0 || !Array.isArray(itemsConjunto) || itemsConjunto.length === 0) return restante;
+
+            const activosNoAhorro = ordenarItemsInteligentes(itemsConjunto.filter(i => !esItemYaPagadoOCompletado(i) && !esItemAhorro(i)));
+            const ahorrosActivos = ordenarItemsInteligentes(itemsConjunto.filter(i => !esItemYaPagadoOCompletado(i) && esItemAhorro(i)));
+
+            // Primero distribuir de forma equilibrada entre los bolsillos activos (P1 y P2), dando participación a múltiples fechas (15, 22, 30, etc.)
+            if (restante > 0 && activosNoAhorro.length > 0) {
+                const aportesMap = new Map();
+                const capacidades = new Map();
+
+                for (const it of activosNoAhorro) {
+                    const est = Number(it.monto_estimado) || 0;
+                    const dis = Number(it.monto_ejecutado) || 0;
+                    const cap = est > 0 ? Math.max(0, est - dis) : restante;
+                    capacidades.set(String(it.id), cap);
+                    aportesMap.set(String(it.id), 0);
+                }
+
+                // Primera pasada: repartir de forma escalonada/ponderada para que alcancen a recibir varios ítems activos
+                const pesos = activosNoAhorro.map(it => {
+                    const cap = capacidades.get(String(it.id)) || 0;
+                    if (cap <= 0) return 0;
+                    const prio = Number(it.prioridad || 1);
+                    const urg = pesoUrgenciaFecha(it);
+                    const factorPrio = prio === 1 ? 1.35 : 1.0;
+                    return Math.max(1, (urg / 25) * factorPrio);
+                });
+
+                const sumaPesos = pesos.reduce((s, p) => s + p, 0);
+                if (sumaPesos > 0) {
+                    // Reservar una parte (p. ej. 65%) para una ronda amplia equilibrada y el resto para cubrir faltantes pendientes
+                    const tramoAmplio = Math.round(restante * 0.65);
+                    let asignadoAmplio = 0;
+
+                    for (let idx = 0; idx < activosNoAhorro.length; idx++) {
+                        if (asignadoAmplio >= tramoAmplio || restante <= 0) break;
+                        const it = activosNoAhorro[idx];
+                        const key = String(it.id);
+                        const cap = capacidades.get(key) || 0;
+                        if (cap <= 0 || pesos[idx] <= 0) continue;
+
+                        let cuota = Math.round(tramoAmplio * (pesos[idx] / sumaPesos));
+                        cuota = Math.min(cuota, cap, restante);
+                        if (cuota > 0) {
+                            aportesMap.set(key, (aportesMap.get(key) || 0) + cuota);
+                            capacidades.set(key, cap - cuota);
+                            asignadoAmplio += cuota;
+                            restante -= cuota;
+                        }
+                    }
+                }
+
+                // Segunda pasada: completar faltantes por orden de prioridad y fecha límite con el dinero restante de este bloque
+                for (const it of activosNoAhorro) {
+                    if (restante <= 0) break;
+                    const key = String(it.id);
+                    const cap = capacidades.get(key) || 0;
+                    if (cap <= 0) continue;
+
+                    const extra = Math.min(restante, cap);
+                    if (extra > 0) {
+                        aportesMap.set(key, (aportesMap.get(key) || 0) + extra);
+                        capacidades.set(key, cap - extra);
+                        restante -= extra;
+                    }
+                }
+
+                // Persistir aportes de ítems activos
+                for (const it of activosNoAhorro) {
+                    const aporteTotal = aportesMap.get(String(it.id)) || 0;
+                    if (aporteTotal <= 0) continue;
+                    await aplicarEnDb(it, aporteTotal, conceptoPrefijo, etiquetaDestino);
+                }
+            }
+
+            // Dejar Ahorro (prioridad 3) estrictamente al final de los activos del bloque
+            if (restante > 0 && ahorrosActivos.length > 0) {
+                for (let i = 0; i < ahorrosActivos.length; i++) {
+                    if (restante <= 0) break;
+                    const it = ahorrosActivos[i];
+                    const est = Number(it.monto_estimado) || 0;
+                    const dis = Number(it.monto_ejecutado) || 0;
+                    const pend = est > 0 ? Math.max(0, est - dis) : restante;
+                    const aporte = i === ahorrosActivos.length - 1 ? restante : Math.min(restante, pend);
+                    if (aporte <= 0) continue;
+                    restante -= aporte;
+                    await aplicarEnDb(it, aporte, conceptoPrefijo, 'Ahorro');
+                }
+            }
+
+            return restante;
+        }
+
         async function registrarMonetizacionInteligente() {
             const montoTotal = Number(document.getElementById('input-monto').value);
             const fuente = document.getElementById('input-fuente').value;
@@ -1595,58 +1746,112 @@
             let logDistribucion = [];
             const fechaStr = new Date().toLocaleString();
 
-            let itemsConPorcentaje = datosPresupuesto.filter(i => (Number(i.porcentaje_fijo || i.porcentaje) || 0) > 0);
-            
-            for (let item of itemsConPorcentaje) {
-                if (dineroRestante <= 0) break;
-                let pctItem = Number(item.porcentaje_fijo || item.porcentaje);
-                let aporte = Math.round(montoTotal * (pctItem / 100));
-                if (aporte > dineroRestante) aporte = dineroRestante;
-
-                dineroRestante -= aporte;
-                let nuevoEjecutado = (Number(item.monto_ejecutado) || 0) + aporte;
+            const registrarAporteEnItem = async (item, aporte, prefijo, tagTipo) => {
+                if (aporte <= 0) return;
+                const nuevoEjecutado = (Number(item.monto_ejecutado) || 0) + aporte;
+                item.monto_ejecutado = nuevoEjecutado;
 
                 await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', item.id);
-                
                 await supabaseClient.from('movimientos_diarios').insert([{
-                    propietario: item.propietario.toUpperCase(), tipo: 'INGRESO', concepto: `Fijo ${pctItem}%: ${item.concepto}`, monto: aporte, categoria_id: Number(item.id), fecha: fechaStr
+                    propietario: String(item.propietario || 'COMUN').toUpperCase(),
+                    tipo: 'INGRESO',
+                    concepto: `${prefijo}: ${item.concepto}`,
+                    monto: aporte,
+                    categoria_id: Number(item.id),
+                    fecha: fechaStr
                 }]);
 
-                logDistribucion.push({ destino: `[${item.propietario}] ${item.concepto} (${pctItem}%)`, monto: aporte, item_id: item.id });
+                logDistribucion.push({
+                    destino: `[${String(item.propietario || 'COMUN').toUpperCase()}] ${item.concepto} (${tagTipo})`,
+                    monto: aporte,
+                    item_id: item.id
+                });
+            };
+
+            // 1. Porcentajes fijos configurados (excluyendo ítems ya pagados/completados)
+            const itemsConPorcentaje = datosPresupuesto.filter(i => (Number(i.porcentaje_fijo || i.porcentaje) || 0) > 0 && !esItemYaPagadoOCompletado(i));
+            for (const item of itemsConPorcentaje) {
+                if (dineroRestante <= 0) break;
+                const pctItem = Number(item.porcentaje_fijo || item.porcentaje);
+                let aporte = Math.round(montoTotal * (pctItem / 100));
+                if (aporte > dineroRestante) aporte = dineroRestante;
+                if (aporte <= 0) continue;
+
+                dineroRestante -= aporte;
+                await registrarAporteEnItem(item, aporte, `Fijo ${pctItem}%`, `${pctItem}%`);
             }
 
-            let itemsLibres = datosPresupuesto.filter(i => (Number(i.porcentaje_fijo || i.porcentaje) || 0) === 0);
-            
-            if (dineroRestante > 0 && itemsLibres.length > 0) {
-                itemsLibres.sort((a, b) => (Number(a.prioridad || 1) - Number(b.prioridad || 1)) || (Number(a.dia_limite || 1) - Number(b.dia_limite || 1)));
+            // 2. Reparto del tramo libre dividido en 3 partes equilibradas: 33.33% COMUN, 33.33% JULIAN, 33.34% MADELEINE
+            if (dineroRestante > 0) {
+                const tramoComun = Math.round(dineroRestante * (1 / 3));
+                const tramoJulian = Math.round(dineroRestante * (1 / 3));
+                const tramoMadeleine = Math.max(0, dineroRestante - tramoComun - tramoJulian);
 
-                for (let i = 0; i < itemsLibres.length; i++) {
-                    let item = itemsLibres[i];
-                    if (dineroRestante <= 0) break;
+                const itemsComun = datosPresupuesto.filter(i => String(i.propietario || '').toUpperCase() === 'COMUN' && (Number(i.porcentaje_fijo || i.porcentaje) || 0) === 0);
+                const itemsJulian = datosPresupuesto.filter(i => String(i.propietario || '').toUpperCase() === 'JULIAN' && (Number(i.porcentaje_fijo || i.porcentaje) || 0) === 0);
+                const itemsMadeleine = datosPresupuesto.filter(i => String(i.propietario || '').toUpperCase() === 'MADELEINE' && (Number(i.porcentaje_fijo || i.porcentaje) || 0) === 0);
 
-                    let estimado = Number(item.monto_estimado) || 0;
-                    let ejecutado = Number(item.monto_ejecutado) || 0;
-                    let pendienteMeta = Math.max(0, estimado - ejecutado);
+                let sobranteGlobal = 0;
 
-                    let aporte = 0;
-                    if (i === itemsLibres.length - 1) {
-                        aporte = dineroRestante;
-                    } else {
-                        aporte = pendienteMeta > 0 ? Math.min(dineroRestante, pendienteMeta) : Math.min(dineroRestante, Math.round(dineroRestante / (itemsLibres.length - i)));
-                    }
+                sobranteGlobal += await repartirEquilibradoEnConjunto({
+                    montoAsignado: tramoComun,
+                    itemsConjunto: itemsComun,
+                    rolEtiqueta: 'COMUN',
+                    conceptoPrefijo: 'Distribución Inteligente Común (33.3%)',
+                    etiquetaDestino: 'Inteligente',
+                    fechaStr,
+                    logDistribucion,
+                    aplicarEnDb: registrarAporteEnItem
+                });
 
-                    if (aporte <= 0) continue;
-                    dineroRestante -= aporte;
-                    let nuevoEjecutado = ejecutado + aporte;
+                sobranteGlobal += await repartirEquilibradoEnConjunto({
+                    montoAsignado: tramoJulian,
+                    itemsConjunto: itemsJulian,
+                    rolEtiqueta: 'JULIAN',
+                    conceptoPrefijo: `Distribución Inteligente ${configGlobal.nombreU1} (33.3%)`,
+                    etiquetaDestino: 'Inteligente',
+                    fechaStr,
+                    logDistribucion,
+                    aplicarEnDb: registrarAporteEnItem
+                });
 
-                    await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', item.id);
+                sobranteGlobal += await repartirEquilibradoEnConjunto({
+                    montoAsignado: tramoMadeleine,
+                    itemsConjunto: itemsMadeleine,
+                    rolEtiqueta: 'MADELEINE',
+                    conceptoPrefijo: `Distribución Inteligente ${configGlobal.nombreU2} (33.3%)`,
+                    etiquetaDestino: 'Inteligente',
+                    fechaStr,
+                    logDistribucion,
+                    aplicarEnDb: registrarAporteEnItem
+                });
 
-                    await supabaseClient.from('movimientos_diarios').insert([{
-                        propietario: item.propietario.toUpperCase(), tipo: 'INGRESO', concepto: `Distribución Inteligente: ${item.concepto}`, monto: aporte, categoria_id: Number(item.id), fecha: fechaStr
-                    }]);
-
-                    logDistribucion.push({ destino: `[${item.propietario}] ${item.concepto} (Inteligente)`, monto: aporte, item_id: item.id });
+                // Si algún bloque tenía todo cubierto y devolvió sobrante, reasignarlo equilibradamente entre pendientes de cualquier rol
+                if (sobranteGlobal > 0) {
+                    const todosLibres = datosPresupuesto.filter(i => (Number(i.porcentaje_fijo || i.porcentaje) || 0) === 0 && !esItemYaPagadoOCompletado(i));
+                    sobranteGlobal = await repartirEquilibradoEnConjunto({
+                        montoAsignado: sobranteGlobal,
+                        itemsConjunto: todosLibres,
+                        rolEtiqueta: 'COMUN',
+                        conceptoPrefijo: 'Reasignación Inteligente',
+                        etiquetaDestino: 'Inteligente',
+                        fechaStr,
+                        logDistribucion,
+                        aplicarEnDb: registrarAporteEnItem
+                    });
                 }
+
+                // Último respaldo (solo si absolutamente todos los ítems activos están cubiertos): llevar a bolsillo ahorro/otros no pagado
+                if (sobranteGlobal > 0) {
+                    const candidatos = datosPresupuesto.filter(i => !esItemYaPagadoOCompletado(i));
+                    const destinoFinal = candidatos.find(i => esItemAhorro(i)) || candidatos[0];
+                    if (destinoFinal) {
+                        await registrarAporteEnItem(destinoFinal, sobranteGlobal, 'Excedente Distribución', 'Excedente');
+                        sobranteGlobal = 0;
+                    }
+                }
+
+                dineroRestante = sobranteGlobal;
             }
 
             await supabaseClient.from('historial_distribuciones').insert([{
@@ -1662,7 +1867,7 @@
             cambiarTab('COMUN');
         }
 
-        // DISTRIBUCIÓN INTELIGENTE INDIVIDUAL (EXCLUSIVA PARA JULIÁN O MADELEINE SIN MEZCLAR)
+        // DISTRIBUCIÓN INTELIGENTE INDIVIDUAL (EXCLUSIVA PARA JULIÁN O MADELEINE SIN MEZCLAR Y SIN TOCAR PAGADOS)
         async function registrarMonetizacionIndividual() {
             const rolDestino = String(document.getElementById('ind-propietario').value || '').toUpperCase();
             const montoTotal = Number(document.getElementById('ind-monto').value);
@@ -1678,6 +1883,7 @@
                 return alert('Esta persona aún no tiene ítems de presupuesto configurados.');
             }
 
+            const itemsDisponibles = itemsPersona.filter(i => !esItemYaPagadoOCompletado(i));
             const nombrePersona = rolDestino === 'JULIAN' ? configGlobal.nombreU1 : configGlobal.nombreU2;
             const etiquetaFuente = fuenteInput
                 ? `Ingreso Extra Inteligente (${nombrePersona}): ${fuenteInput}`
@@ -1687,8 +1893,30 @@
             let logDistribucion = [];
             const fechaStr = new Date().toLocaleString();
 
-            // 1. Porcentajes fijos exclusivamente de esta persona
-            const itemsConPorcentaje = itemsPersona.filter(i => (Number(i.porcentaje_fijo || i.porcentaje) || 0) > 0);
+            const registrarAporteIndividual = async (item, aporte, prefijo, tagTipo) => {
+                if (aporte <= 0) return;
+                const nuevoEjecutado = (Number(item.monto_ejecutado) || 0) + aporte;
+                item.monto_ejecutado = nuevoEjecutado;
+
+                await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', item.id);
+                await supabaseClient.from('movimientos_diarios').insert([{
+                    propietario: rolDestino,
+                    tipo: 'INGRESO',
+                    concepto: `${prefijo}: ${item.concepto}`,
+                    monto: aporte,
+                    categoria_id: Number(item.id),
+                    fecha: fechaStr
+                }]);
+
+                logDistribucion.push({
+                    destino: `[${rolDestino}] ${item.concepto} (${tagTipo})`,
+                    monto: aporte,
+                    item_id: item.id
+                });
+            };
+
+            // 1. Porcentajes fijos exclusivamente en ítems no pagados de esta persona
+            const itemsConPorcentaje = itemsDisponibles.filter(i => (Number(i.porcentaje_fijo || i.porcentaje) || 0) > 0);
             for (const item of itemsConPorcentaje) {
                 if (dineroRestante <= 0) break;
                 const pctItem = Number(item.porcentaje_fijo || item.porcentaje);
@@ -1697,90 +1925,36 @@
                 if (aporte <= 0) continue;
 
                 dineroRestante -= aporte;
-                const nuevoEjecutado = (Number(item.monto_ejecutado) || 0) + aporte;
-
-                await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', item.id);
-
-                await supabaseClient.from('movimientos_diarios').insert([{
-                    propietario: rolDestino,
-                    tipo: 'INGRESO',
-                    concepto: `Fijo ${pctItem}% (${nombrePersona}): ${item.concepto}`,
-                    monto: aporte,
-                    categoria_id: Number(item.id),
-                    fecha: fechaStr
-                }]);
-
-                logDistribucion.push({
-                    destino: `[${rolDestino}] ${item.concepto} (${pctItem}%)`,
-                    monto: aporte,
-                    item_id: item.id
-                });
+                await registrarAporteIndividual(item, aporte, `Fijo ${pctItem}% (${nombrePersona})`, `${pctItem}%`);
             }
 
-            // 2. Resto por prioridad y fecha límite exclusivamente en ítems de esta persona
-            const itemsLibres = itemsPersona.filter(i => (Number(i.porcentaje_fijo || i.porcentaje) || 0) === 0);
+            // 2. Reparto equilibrado por urgencia de fechas (15, 22, 30, etc.) entre ítems no pagados, dejando ahorro (P3) de último
+            const itemsLibres = itemsDisponibles.filter(i => (Number(i.porcentaje_fijo || i.porcentaje) || 0) === 0);
             if (dineroRestante > 0 && itemsLibres.length > 0) {
-                itemsLibres.sort((a, b) => (Number(a.prioridad || 1) - Number(b.prioridad || 1)) || (Number(a.dia_limite || 1) - Number(b.dia_limite || 1)));
-
-                for (let i = 0; i < itemsLibres.length; i++) {
-                    const item = itemsLibres[i];
-                    if (dineroRestante <= 0) break;
-
-                    const estimado = Number(item.monto_estimado) || 0;
-                    const ejecutado = Number(item.monto_ejecutado) || 0;
-                    const pendienteMeta = Math.max(0, estimado - ejecutado);
-
-                    let aporte = 0;
-                    if (i === itemsLibres.length - 1) {
-                        aporte = dineroRestante;
-                    } else {
-                        aporte = pendienteMeta > 0
-                            ? Math.min(dineroRestante, pendienteMeta)
-                            : Math.min(dineroRestante, Math.round(dineroRestante / (itemsLibres.length - i)));
-                    }
-
-                    if (aporte <= 0) continue;
-                    dineroRestante -= aporte;
-                    const nuevoEjecutado = ejecutado + aporte;
-
-                    await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', item.id);
-
-                    await supabaseClient.from('movimientos_diarios').insert([{
-                        propietario: rolDestino,
-                        tipo: 'INGRESO',
-                        concepto: `Distribución Individual: ${item.concepto}`,
-                        monto: aporte,
-                        categoria_id: Number(item.id),
-                        fecha: fechaStr
-                    }]);
-
-                    logDistribucion.push({
-                        destino: `[${rolDestino}] ${item.concepto} (Inteligente)`,
-                        monto: aporte,
-                        item_id: item.id
-                    });
-                }
+                dineroRestante = await repartirEquilibradoEnConjunto({
+                    montoAsignado: dineroRestante,
+                    itemsConjunto: itemsLibres,
+                    rolEtiqueta: rolDestino,
+                    conceptoPrefijo: 'Distribución Individual',
+                    etiquetaDestino: 'Inteligente',
+                    fechaStr,
+                    logDistribucion,
+                    aplicarEnDb: registrarAporteIndividual
+                });
             }
 
-            // 3. Si solo existían ítems con % fijo y sobró dinero, asignarlo al primer ítem de la persona para no perder saldo
-            if (dineroRestante > 0 && itemsPersona.length > 0) {
-                const itemFallback = itemsPersona[0];
-                const nuevoEjecutado = (Number(itemFallback.monto_ejecutado) || 0) + dineroRestante;
-                await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', itemFallback.id);
-                await supabaseClient.from('movimientos_diarios').insert([{
-                    propietario: rolDestino,
-                    tipo: 'INGRESO',
-                    concepto: `Excedente Individual: ${itemFallback.concepto}`,
-                    monto: dineroRestante,
-                    categoria_id: Number(itemFallback.id),
-                    fecha: fechaStr
-                }]);
-                logDistribucion.push({
-                    destino: `[${rolDestino}] ${itemFallback.concepto} (Excedente)`,
-                    monto: dineroRestante,
-                    item_id: itemFallback.id
-                });
-                dineroRestante = 0;
+            // 3. Si sobra dinero tras cubrir todo lo pendiente, enviarlo al bolsillo de ahorro / otros gastos no pagado
+            if (dineroRestante > 0) {
+                const candidatosColchon = itemsDisponibles.length > 0 ? itemsDisponibles : [];
+                const bolsilloColchon = candidatosColchon.find(i => {
+                    const c = String(i.concepto || '').toLowerCase();
+                    return c.includes('ahorro') || c.includes('otros') || c.includes('extra') || c.includes('hormiga');
+                }) || candidatosColchon[0];
+
+                if (bolsilloColchon) {
+                    await registrarAporteIndividual(bolsilloColchon, dineroRestante, 'Excedente Individual', 'Excedente');
+                    dineroRestante = 0;
+                }
             }
 
             await supabaseClient.from('historial_distribuciones').insert([{
@@ -1917,6 +2091,7 @@
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded font-bold">${badgeTexto}</span>
+                                    <button onclick="abrirModalEditarComprobante('${reg.id}')" class="text-[var(--text-muted)] hover:text-emerald-400 p-1 text-xs cursor-pointer transition-transform hover:scale-110" title="Editar Distribución"><i class="fa-solid fa-pen"></i></button>
                                     <button onclick="eliminarComprobanteIngreso('${reg.id}')" class="text-[var(--text-muted)] hover:text-rose-400 p-1 text-xs cursor-pointer transition-transform hover:scale-110" title="Deshacer y Revertir"><i class="fa-solid fa-trash"></i></button>
                                 </div>
                             </div>
