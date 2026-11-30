@@ -1,97 +1,185 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="slate">
+<html lang="es" data-theme="dark-pro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JLZ & MG - Control Financiero Privado</title>
-    <!-- Tailwind CSS -->
+    <title id="html-title-brand">JLZ & MG - Financial Operating System PRO</title>
+    <!-- Tailwind CSS v4 CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <!-- FontAwesome -->
+    <!-- FontAwesome Pro Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        /* ESTÉTICA FINTECH EXECUTIVE PREMIUM & NATIVE MOTION */
-        body[data-theme="slate"] { 
-            background-color: #070a12; 
-            color: #e2e8f0; 
-            --primary: #38bdf8; 
-            --card-bg: #0f172a; 
-            --card-border: #1e293b;
-        }
-        body[data-theme="warm"] { 
-            background-color: #0c0a09; 
-            color: #f5f5f4; 
-            --primary: #f59e0b; 
-            --card-bg: #1c1917; 
-            --card-border: #292524;
-        }
-        body[data-theme="minimal"] { 
-            background-color: #000000; 
-            color: #ffffff; 
-            --primary: #9ca3af; 
-            --card-bg: #121212; 
-            --card-border: #262626;
+        :root {
+            --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* SCROLL-DRIVEN & NATIVE MOTION ANIMATIONS DE VANGUARDIA (MOBILE-FIRST) */
+        /* TEMA CLARO (White Pro con destello y elevación flotante) */
+        body[data-theme="light-pro"] {
+            background-color: #f1f5f9; color: #0f172a;
+            --card-bg: #ffffff; --card-border: #e2e8f0; --card-hover-border: #0ea5e9;
+            --text-main: #0f172a; --text-muted: #64748b; --accent: #0284c7;
+            --accent-glow: rgba(14, 165, 233, 0.14);
+            --spotlight-color: rgba(14, 165, 233, 0.22);
+            --badge-bg: #f0f9ff; --badge-border: #bae6fd; --badge-text: #0369a1;
+            --input-bg: #f8fafc; --nav-bg: rgba(255, 255, 255, 0.88);
+            --shadow-card: 0 12px 30px -8px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 22px 45px -12px rgba(14, 165, 233, 0.22);
+            --tab-active-bg: #0284c7; --tab-active-text: #ffffff;
+        }
+
+        /* TEMA OSCURO (Dark Pro con azul profundo y destello vibrante) */
+        body[data-theme="dark-pro"] {
+            background-color: #030712; color: #f1f5f9;
+            --card-bg: #0d1527; --card-border: #1e293b; --card-hover-border: #38bdf8;
+            --text-main: #f8fafc; --text-muted: #94a3b8; --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.18);
+            --spotlight-color: rgba(56, 189, 248, 0.24);
+            --badge-bg: rgba(56, 189, 248, 0.12); --badge-border: rgba(56, 189, 248, 0.3); --badge-text: #38bdf8;
+            --input-bg: #050811; --nav-bg: rgba(3, 7, 18, 0.88);
+            --shadow-card: 0 20px 45px -15px rgba(0, 0, 0, 0.85);
+            --shadow-hover: 0 25px 55px -12px rgba(56, 189, 248, 0.22);
+            --tab-active-bg: #0f172a; --tab-active-text: #ffffff;
+        }
+
         @keyframes scrollCardEntrance {
-            0% {
-                opacity: 0;
-                transform: translateY(35px) scale(0.96);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            0% { opacity: 0; transform: translateY(28px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        @keyframes ambientPulse {
-            0%, 100% { opacity: 0.25; transform: scale(1); }
-            50% { opacity: 0.55; transform: scale(1.08); }
+        @keyframes fadeSlideIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
-        /* FONDO DINÁMICO CON MOVIMIENTO AMBIENTAL */
+        @keyframes ambientGlowPulse {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.78; transform: scale(1.07); }
+        }
+
         .ambient-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-            background: radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.06) 0%, transparent 65%);
-            animation: ambientPulse 7s infinite ease-in-out;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1;
+            background: radial-gradient(circle at 50% 10%, var(--accent-glow) 0%, transparent 70%);
+            animation: ambientGlowPulse 7s infinite ease-in-out;
         }
 
-        /* ANIMACIÓN NATIVA POR SCROLL USANDO VIEW-TIMELINE */
         .scroll-reveal-fx {
             animation: scrollCardEntrance linear both;
             animation-timeline: view();
-            animation-range: entry 0% cover 35%;
+            animation-range: entry 0% cover 22%;
         }
 
+        .vista-animada {
+            animation: fadeSlideIn 0.35s var(--transition-smooth) both;
+        }
+
+        /* TARJETAS FINTECH CON EFECTO FLOTANTE + DESTELLO QUE PERSIGUE AL CURSOR */
         .fintech-card {
+            position: relative;
+            overflow: hidden;
             background-color: var(--card-bg);
             border: 1px solid var(--card-border);
-            box-shadow: 0 15px 40px -12px rgba(0, 0, 0, 0.7);
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.35s var(--transition-smooth), border-color 0.3s ease, box-shadow 0.35s var(--transition-smooth);
+        }
+
+        .fintech-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            background: radial-gradient(
+                450px circle at var(--x, 50%) var(--y, 50%),
+                var(--spotlight-color),
+                transparent 55%
+            );
+            z-index: 1;
+        }
+
+        .fintech-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: radial-gradient(
+                320px circle at var(--x, 50%) var(--y, 50%),
+                var(--card-hover-border),
+                transparent 60%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            z-index: 2;
+        }
+
+        .fintech-card > * {
+            position: relative;
+            z-index: 3;
+        }
+
+        .fintech-card:hover::before,
+        .fintech-card:hover::after,
+        .fintech-card.touch-active::before,
+        .fintech-card.touch-active::after {
+            opacity: 1;
         }
 
         .fintech-card:hover {
-            border-color: rgba(56, 189, 248, 0.4);
-            transform: translateY(-3px);
+            border-color: var(--card-hover-border);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
         }
 
-        /* HEADER FIJO CON GLASSMORPHISM AVANZADO */
+        /* EFECTO FLOTANTE EN PESTAÑAS (TABS) Y BOTONES */
+        .tab-btn {
+            transition: transform 0.28s var(--transition-smooth), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.28s ease;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            border-color: var(--card-hover-border);
+            box-shadow: 0 8px 20px -6px var(--accent-glow);
+        }
+
+        .tab-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
         .sticky-nav-header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            background-color: rgba(15, 23, 42, 0.88);
+            position: sticky; top: 0; z-index: 50;
+            backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+            background-color: var(--nav-bg);
             border-bottom: 1px solid var(--card-border);
+        }
+
+        .custom-badge {
+            background-color: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            color: var(--badge-text);
+        }
+
+        /* RESALTADO VERDE CUANDO REUNIDO, PAGADO Y ESTIMADO COINCIDEN / CUMPLEN */
+        .fila-completada {
+            background-color: rgba(16, 185, 129, 0.14) !important;
+            border-left: 4px solid #10b981;
+        }
+
+        /* EFECTO HOVER SUAVE EN FILAS DE TABLA */
+        #tabla-presupuesto-body tr {
+            transition: transform 0.22s var(--transition-smooth), background-color 0.2s ease;
+        }
+
+        #tabla-presupuesto-body tr:hover {
+            transform: translateX(3px);
         }
     </style>
 </head>
@@ -99,71 +187,73 @@
 
     <div class="ambient-bg"></div>
 
-    <!-- PANTALLA DE BLOQUEO CON PIN -->
+    <!-- PANTALLA DE BLOQUEO CON PIN CON TECLADO PC NATIVO -->
     <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950">
-        <div class="fintech-card rounded-2xl p-8 max-w-sm w-full text-center space-y-6">
-            <div class="w-14 h-14 rounded-xl mx-auto flex items-center justify-center text-xl shadow-inner border border-slate-700/50 bg-slate-900 text-sky-400">
-                <i class="fa-solid fa-shield-halved"></i>
+        <div class="fintech-card rounded-3xl p-8 max-w-sm w-full text-center space-y-6">
+            <div class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-2xl shadow-inner border border-slate-700/60 bg-slate-900 text-sky-400">
+                <i class="fa-solid fa-vault"></i>
             </div>
             <div>
-                <h2 class="text-lg font-bold text-white tracking-wide">JLZ & MG</h2>
-                <p class="text-xs text-slate-400 mt-1">Ingresa tu PIN de acceso privado</p>
+                <h2 id="lock-app-title" class="text-xl font-black text-white tracking-tight">JLZ & MG PRO</h2>
+                <p class="text-xs text-slate-400 mt-1">Control Financiero & Panel Administrativo</p>
             </div>
             
             <div class="flex justify-center gap-3">
-                <div class="pin-dot w-3.5 h-3.5 rounded-full border border-slate-700 bg-slate-900 transition-all"></div>
-                <div class="pin-dot w-3.5 h-3.5 rounded-full border border-slate-700 bg-slate-900 transition-all"></div>
-                <div class="pin-dot w-3.5 h-3.5 rounded-full border border-slate-700 bg-slate-900 transition-all"></div>
-                <div class="pin-dot w-3.5 h-3.5 rounded-full border border-slate-700 bg-slate-900 transition-all"></div>
+                <div class="pin-dot w-4 h-4 rounded-full border border-slate-700 bg-slate-900 transition-all"></div>
+                <div class="pin-dot w-4 h-4 rounded-full border border-slate-700 bg-slate-900 transition-all"></div>
+                <div class="pin-dot w-4 h-4 rounded-full border border-slate-700 bg-slate-900 transition-all"></div>
+                <div class="pin-dot w-4 h-4 rounded-full border border-slate-700 bg-slate-900 transition-all"></div>
             </div>
 
-            <div class="grid grid-cols-3 gap-2.5 px-2">
-                <button onclick="agregarDigitoPin('1')" class="bg-slate-900/90 hover:bg-slate-800 text-white font-mono text-lg py-3 rounded-lg border border-slate-800 cursor-pointer">1</button>
-                <button onclick="agregarDigitoPin('2')" class="bg-slate-900/90 hover:bg-slate-800 text-white font-mono text-lg py-3 rounded-lg border border-slate-800 cursor-pointer">2</button>
-                <button onclick="agregarDigitoPin('3')" class="bg-slate-900/90 hover:bg-slate-800 text-white font-mono text-lg py-3 rounded-lg border border-slate-800 cursor-pointer">3</button>
-                <button onclick="agregarDigitoPin('4')" class="bg-slate-900/90 hover:bg-slate-800 text-white font-mono text-lg py-3 rounded-lg border border-slate-800 cursor-pointer">4</button>
-                <button onclick="agregarDigitoPin('5')" class="bg-slate-900/90 hover:bg-slate-800 text-white font-mono text-lg py-3 rounded-lg border border-slate-800 cursor-pointer">5</button>
-                <button onclick="agregarDigitoPin('6')" class="bg-slate-900/90 hover:bg-slate-800 text-white font-mono text-lg py-3 rounded-lg border border-slate-800 cursor-pointer">6</button>
-                <button onclick="agregarDigitoPin('7')" class="bg-slate-900/90 hover:bg-slate-800 text-white font-mono text-lg py-3 rounded-lg border border-slate-800 cursor-pointer">7</button>
-                <button onclick="agregarDigitoPin('8')" class="bg-slate-900/90 hover:bg-slate-800 text-white font-mono text-lg py-3 rounded-lg border border-slate-800 cursor-pointer">8</button>
-                <button onclick="agregarDigitoPin('9')" class="bg-slate-900/90 hover:bg-slate-800 text-white font-mono text-lg py-3 rounded-lg border border-slate-800 cursor-pointer">9</button>
-                <button onclick="borrarDigitoPin()" class="bg-slate-900/90 hover:bg-slate-800 text-slate-400 text-xs py-3 rounded-lg border border-slate-800 cursor-pointer"><i class="fa-solid fa-delete-left"></i></button>
-                <button onclick="agregarDigitoPin('0')" class="bg-slate-900/90 hover:bg-slate-800 text-white font-mono text-lg py-3 rounded-lg border border-slate-800 cursor-pointer">0</button>
-                <button onclick="limpiarPin()" class="bg-slate-900/90 hover:bg-slate-800 text-slate-400 text-xs py-3 rounded-lg border border-slate-800 cursor-pointer">C</button>
+            <div class="grid grid-cols-3 gap-3 px-1">
+                <button onclick="agregarDigitoPin('1')" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-white font-mono text-xl py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all">1</button>
+                <button onclick="agregarDigitoPin('2')" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-white font-mono text-xl py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all">2</button>
+                <button onclick="agregarDigitoPin('3')" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-white font-mono text-xl py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all">3</button>
+                <button onclick="agregarDigitoPin('4')" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-white font-mono text-xl py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all">4</button>
+                <button onclick="agregarDigitoPin('5')" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-white font-mono text-xl py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all">5</button>
+                <button onclick="agregarDigitoPin('6')" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-white font-mono text-xl py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all">6</button>
+                <button onclick="agregarDigitoPin('7')" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-white font-mono text-xl py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all">7</button>
+                <button onclick="agregarDigitoPin('8')" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-white font-mono text-xl py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all">8</button>
+                <button onclick="agregarDigitoPin('9')" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-white font-mono text-xl py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all">9</button>
+                <button onclick="borrarDigitoPin()" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-slate-400 text-sm py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all"><i class="fa-solid fa-backspace"></i></button>
+                <button onclick="agregarDigitoPin('0')" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-white font-mono text-xl py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all">0</button>
+                <button onclick="limpiarPin()" class="bg-slate-900/90 hover:bg-slate-800 hover:-translate-y-0.5 hover:border-sky-500/40 text-slate-400 text-xs font-bold py-3.5 rounded-xl border border-slate-800 cursor-pointer active:scale-95 transition-all">CLR</button>
             </div>
 
-            <p id="pin-error" class="text-xs text-rose-400 hidden">PIN incorrecto. Inténtalo de nuevo.</p>
+            <p id="pin-error" class="text-xs text-rose-400 hidden font-semibold">PIN incorrecto (Admin: 03** / Made: 28**)</p>
         </div>
     </div>
 
-    <!-- APP PRINCIPAL -->
+    <!-- APLICACIÓN PRINCIPAL -->
     <div id="main-app" class="hidden">
-        
-        <!-- CABECERA Y NAVEGACIÓN FIJAS -->
-        <header class="sticky-nav-header shadow-md">
-            <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center border-b border-slate-800/60">
-                <div>
-                    <h1 class="text-base font-bold tracking-tight flex items-center gap-2 text-white">
-                        <i class="fa-solid fa-vault text-sky-400"></i> JLZ & MG
-                    </h1>
-                    <p id="user-welcome" class="text-[10px] text-slate-400">Control Financiero Privado</p>
+        <header class="sticky-nav-header shadow-xl">
+            <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center border-b border-[var(--card-border)]">
+                <div class="flex items-center gap-3">
+                    <div>
+                        <h1 class="text-base font-black tracking-tight flex items-center gap-2 text-[var(--text-main)]">
+                            <i class="fa-solid fa-shield-halved text-sky-400"></i> <span id="header-brand-title">JLZ & MG</span>
+                        </h1>
+                        <p id="user-welcome" class="text-[10px] text-[var(--text-muted)] font-medium">Autenticación Activa</p>
+                    </div>
                 </div>
+                
                 <div class="flex items-center gap-2">
-                    <select id="theme-selector" onchange="cambiarTemaVisual(this.value)" class="text-xs bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-300 focus:outline-none cursor-pointer">
-                        <option value="slate">💼 Ejecutivo Slate</option>
-                        <option value="warm">🍂 Óxido Cálido</option>
-                        <option value="minimal">♟️ Minimal Dark</option>
+                    <button onclick="abrirModalAdmin()" id="btn-icon-admin" title="Configuración Pro" class="text-sky-400 hover:text-[var(--text-main)] bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 p-2 rounded-xl text-xs cursor-pointer transition-all hidden hover:-translate-y-0.5 hover:scale-105">
+                        <i class="fa-solid fa-gear"></i> Config Pro
+                    </button>
+                    <select id="theme-selector" onchange="cambiarTemaVisual(this.value)" class="text-xs bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-2.5 py-1.5 text-[var(--text-main)] focus:outline-none cursor-pointer font-medium transition-all hover:border-sky-400">
+                        <option value="dark-pro">🌙 Dark Pro</option>
+                        <option value="light-pro">☀️ Light Pro</option>
                     </select>
-                    <button onclick="bloquearApp()" title="Bloquear Sesión" class="text-slate-400 hover:text-white bg-slate-950 border border-slate-800 p-2 rounded-lg text-xs cursor-pointer">
+                    <button onclick="bloquearApp()" title="Bloquear Sesión" class="text-[var(--text-muted)] hover:text-[var(--text-main)] bg-[var(--input-bg)] border border-[var(--card-border)] p-2 rounded-xl text-xs cursor-pointer transition-all hover:-translate-y-0.5 hover:border-sky-400">
                         <i class="fa-solid fa-lock"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- TABS SUPERIORES ANCLADAS -->
-            <div class="max-w-4xl mx-auto px-4 pt-2.5 pb-1.5 flex justify-between items-center gap-2 overflow-x-auto">
-                <div id="tabs-container" class="flex gap-1.5"></div>
-                <button onclick="abrirModalCrear()" id="btn-nuevo-item-tab" class="bg-slate-900 hover:bg-slate-800 text-xs px-3.5 py-1.5 rounded-lg font-medium hidden items-center gap-1.5 cursor-pointer border border-slate-700 text-slate-200 shadow-sm transition-all hover:scale-105">
+            <div class="max-w-4xl mx-auto px-4 pt-2.5 pb-2 flex justify-between items-center gap-2 overflow-x-auto">
+                <div id="tabs-container" class="flex gap-2"></div>
+                <button onclick="abrirModalCrear()" id="btn-nuevo-item-tab" class="bg-[var(--input-bg)] hover:border-sky-400 text-xs px-3.5 py-1.5 rounded-xl font-bold hidden items-center gap-1.5 cursor-pointer border border-[var(--card-border)] text-[var(--text-main)] shadow-sm transition-all hover:-translate-y-0.5 hover:scale-105 whitespace-nowrap">
                     <i class="fa-solid fa-plus text-sky-400"></i> Nuevo Ítem
                 </button>
             </div>
@@ -171,174 +261,333 @@
 
         <main class="max-w-4xl mx-auto px-4 mt-6 space-y-6">
 
-            <!-- VISTA 1: PRESUPUESTOS Y BOLSILLO -->
-            <div id="vista-presupuesto" class="space-y-6">
-                <!-- TARJETA BOLSILLO / DINERO DISPONIBLE -->
-                <div id="card-dinero-disponible" class="fintech-card scroll-reveal-fx rounded-2xl p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                    <div>
-                        <span id="titulo-tarjeta-disponible" class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <!-- VISTA 1: PRESUPUESTOS Y BOLSILLOS -->
+            <div id="vista-presupuesto" class="space-y-6 vista-animada">
+                <!-- BANNER HORIZONTAL DIVIDIDO EN 3 BLOQUES -->
+                <div id="card-dinero-disponible" class="fintech-card scroll-reveal-fx rounded-3xl p-6 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 items-stretch">
+                    <!-- BLOQUE 1: BOLSILLO DISPONIBLE EXCLUSIVO DE LA PESTAÑA ACTIVA -->
+                    <div class="flex flex-col justify-between md:pr-5 md:border-r border-[var(--card-border)]">
+                        <span id="titulo-tarjeta-disponible" class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-2">
                             <i class="fa-solid fa-wallet text-sky-400"></i> Bolsillo Común: Extra / Hormiga
                         </span>
-                        <h3 id="monto-dinero-disponible" class="text-2xl font-black text-white font-mono mt-1 tracking-tight">$0 COP</h3>
-                        <p id="sub-disponible-detalle" class="text-[11px] text-slate-400 mt-0.5">Calculado: Reunido - Salidas</p>
+                        <h3 id="monto-dinero-disponible" class="text-3xl font-black text-[var(--text-main)] font-mono mt-1.5 tracking-tight">$0 COP</h3>
+                        <p id="sub-disponible-detalle" class="text-[11px] text-[var(--text-muted)] mt-1 font-mono">Reunido: $0 | Salidas: $0</p>
                     </div>
-                    <div class="bg-slate-950/90 border border-slate-800/80 rounded-xl p-3 text-right w-full md:w-auto shadow-inner">
-                        <span class="text-[10px] text-slate-400 block uppercase font-bold tracking-wider">Límite Diario Autorizado</span>
-                        <span id="monto-limite-diario" class="text-xs font-bold text-slate-200 font-mono">$0 COP / día</span>
+
+                    <!-- BLOQUE 2: RITMO DE CIERRE DE MES VS. CUMPLIMIENTO -->
+                    <div class="flex flex-col justify-between md:px-5 md:border-r border-[var(--card-border)]">
+                        <span id="titulo-bloque-ritmo" class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
+                            <i class="fa-solid fa-calendar-check text-amber-400"></i> Ritmo Cierre de Mes
+                        </span>
+                        <h4 id="estado-ritmo-mes" class="text-sm font-black text-[var(--text-main)] mt-1.5 leading-snug">Evaluando ritmo...</h4>
+                        <p id="detalle-ritmo-mes" class="text-[11px] text-[var(--text-muted)] mt-1 leading-relaxed">Comparando avance de fondeo contra días restantes del mes.</p>
+                    </div>
+
+                    <!-- BLOQUE 3: FALTANTE POR REUNIR Y CAPACIDAD POR EJECUTAR -->
+                    <div class="flex flex-col justify-between md:pl-5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
+                            <i class="fa-solid fa-scale-balanced text-emerald-400"></i> Faltante y Liquidez
+                        </span>
+                        <div class="bg-[var(--input-bg)] border border-[var(--card-border)] rounded-2xl p-3.5 mt-1.5 shadow-inner space-y-1">
+                            <span id="label-faltante-seccion" class="text-[10px] text-[var(--text-muted)] block uppercase font-bold tracking-wider">Faltante por Reunir</span>
+                            <span id="monto-faltante-seccion" class="text-base font-black text-amber-400 font-mono block">$0 COP</span>
+                            <span id="monto-limite-diario" class="text-[11px] text-[var(--text-muted)] font-mono block">Por pagar/ejecutar: $0</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- TABLA PRESUPUESTO -->
-                <section class="fintech-card scroll-reveal-fx rounded-2xl p-5 space-y-4">
+                <section class="fintech-card scroll-reveal-fx rounded-3xl p-6 space-y-4">
                     <div class="flex justify-between items-center">
                         <div>
-                            <h3 id="titulo-seccion" class="text-sm font-bold text-white uppercase tracking-wider">Presupuesto Común</h3>
-                            <p id="progreso-texto" class="text-xs text-slate-400 mt-0.5">Distribuido: $0 de $0</p>
+                            <h3 id="titulo-seccion" class="text-sm font-black text-[var(--text-main)] uppercase tracking-wider">Presupuesto Común</h3>
+                            <p id="progreso-texto" class="text-xs text-[var(--text-muted)] mt-0.5">Distribuido: $0 de $0</p>
                         </div>
-                        <span id="total-seccion" class="text-xs bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-lg font-mono font-bold text-slate-300">Total: $0</span>
+                        <span id="total-seccion" class="text-xs custom-badge px-3.5 py-1.5 rounded-xl font-mono font-bold">Total: $0</span>
                     </div>
 
-                    <div class="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden border border-slate-800 shadow-inner">
-                        <div id="barra-progreso" class="h-2.5 rounded-full transition-all duration-700 bg-sky-400 shadow-md shadow-sky-500/30" style="width: 0%;"></div>
+                    <div class="w-full bg-[var(--input-bg)] rounded-full h-3 overflow-hidden border border-[var(--card-border)] shadow-inner">
+                        <div id="barra-progreso" class="h-3 rounded-full transition-all duration-700 bg-gradient-to-r from-sky-500 to-emerald-400 shadow-md" style="width: 0%;"></div>
                     </div>
 
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="border-b text-[11px] text-slate-400 uppercase tracking-wider" style="border-color: var(--card-border);">
-                                    <th class="py-3 px-3">Concepto</th>
-                                    <th class="py-3 px-3">Estimado</th>
-                                    <th class="py-3 px-3">Distribuido / Reunido</th>
-                                    <th class="py-3 px-3">Pagado / Salidas</th>
-                                    <th class="py-3 px-3">Día Límite</th>
-                                    <th class="py-3 px-3">Prioridad</th>
-                                    <th class="py-3 px-3 text-right">Acciones</th>
+                                <tr class="border-b text-[11px] text-[var(--text-muted)] uppercase tracking-wider border-[var(--card-border)]">
+                                    <th class="py-3.5 px-3">Concepto</th>
+                                    <th class="py-3.5 px-3">Estimado</th>
+                                    <th class="py-3.5 px-3">Reunido / % Fijo</th>
+                                    <th class="py-3.5 px-3">Pagado / Salidas</th>
+                                    <th class="py-3.5 px-3">Día Límite</th>
+                                    <th class="py-3.5 px-3">Prioridad</th>
+                                    <th class="py-3.5 px-3 text-right">Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody id="tabla-presupuesto-body" class="divide-y divide-slate-800/40 text-sm"></tbody>
+                            <tbody id="tabla-presupuesto-body" class="divide-y divide-[var(--card-border)] text-sm"></tbody>
                         </table>
                     </div>
                 </section>
             </div>
 
-            <!-- VISTA 2: PESTAÑA DEDICADA DE ACCIONES / REGISTROS -->
-            <div id="vista-acciones" class="space-y-6 hidden">
-                <!-- REGISTRO MONETIZACIONES COMUNES -->
-                <section class="fintech-card scroll-reveal-fx rounded-2xl p-5">
-                    <h2 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-coins text-sky-400"></i> Registrar Monetización (Ingresos Comunes)
+            <!-- VISTA 2: ACCIONES / REGISTROS -->
+            <div id="vista-acciones" class="space-y-6 hidden vista-animada">
+                <!-- TARJETA 1: MONETIZACIÓN INTELIGENTE COMÚN -->
+                <section class="fintech-card scroll-reveal-fx rounded-3xl p-6">
+                    <h2 class="text-sm font-bold text-[var(--text-main)] mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-coins text-sky-400"></i> Registrar Monetización Inteligente (Ingresos Comunes)
                     </h2>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-400 mb-1">Monto Ingresado (COP)</label>
-                            <input type="number" id="input-monto" placeholder="Ej. 1500000" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-sky-500 shadow-inner">
+                            <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Monto Ingresado (COP)</label>
+                            <input type="number" id="input-monto" placeholder="Ej. 1500000" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-main)] focus:outline-none focus:border-sky-500 shadow-inner">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-400 mb-1">Fuente de Ingreso</label>
-                            <select id="input-fuente" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none cursor-pointer shadow-inner">
+                            <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Fuente de Ingreso</label>
+                            <select id="input-fuente" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-main)] focus:outline-none cursor-pointer shadow-inner">
                                 <option value="Ingreso BTK">Ingreso BTK</option>
                                 <option value="Ingreso SOS">Ingreso SOS</option>
                             </select>
                         </div>
                         <div class="flex items-end">
-                            <button onclick="registrarMonetizacionInteligente()" class="w-full font-bold py-2.5 px-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer text-xs bg-sky-500 hover:bg-sky-400 text-slate-950 hover:scale-[1.02]">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i> Distribuir Automáticamente
+                            <button onclick="registrarMonetizacionInteligente()" class="w-full font-bold py-2.5 px-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer text-xs bg-sky-500 hover:bg-sky-400 text-slate-950 hover:-translate-y-0.5 hover:scale-[1.02]">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Ejecutar Distribución
                             </button>
                         </div>
                     </div>
                 </section>
 
-                <!-- REGISTRO MOVIMIENTO DIARIO -->
-                <section class="fintech-card scroll-reveal-fx rounded-2xl p-5">
-                    <h2 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                <!-- TARJETA HERMANA: MONETIZACIÓN INTELIGENTE INDIVIDUAL (JULIÁN O MADELEINE POR SEPARADO) -->
+                <section class="fintech-card scroll-reveal-fx rounded-3xl p-6">
+                    <h2 class="text-sm font-bold text-[var(--text-main)] mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-user-check text-emerald-400"></i> Registrar Monetización Inteligente Individual
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Persona Destino</label>
+                            <select id="ind-propietario" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-main)] focus:outline-none cursor-pointer shadow-inner"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Monto a Distribuir (COP)</label>
+                            <input type="number" id="ind-monto" placeholder="Ej. 800000" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-main)] focus:outline-none focus:border-emerald-500 shadow-inner">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Fuente / Concepto</label>
+                            <input type="text" id="ind-fuente" placeholder="Ej. Bono, pago cliente, retiro..." class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-main)] focus:outline-none focus:border-emerald-500 shadow-inner">
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="registrarMonetizacionIndividual()" class="w-full font-bold py-2.5 px-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 hover:-translate-y-0.5 hover:scale-[1.02]">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Distribuir Individual
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TARJETA 3: REGISTRO MANUAL DE GASTO O INGRESO EXTRA PERSONAL -->
+                <section class="fintech-card scroll-reveal-fx rounded-3xl p-6">
+                    <h2 class="text-sm font-bold text-[var(--text-main)] mb-3 flex items-center gap-2">
                         <i class="fa-solid fa-receipt text-amber-400"></i> Registrar Gasto o Ingreso Extra Personal
                     </h2>
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-400 mb-1">Tipo de Movimiento</label>
-                            <select id="mov-tipo" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white cursor-pointer shadow-inner">
+                            <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Tipo de Movimiento</label>
+                            <select id="mov-tipo" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3 py-2.5 text-xs text-[var(--text-main)] cursor-pointer shadow-inner">
                                 <option value="EGRESO">Egreso / Pago Real</option>
                                 <option value="INGRESO">Ingreso Extra Personal</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-400 mb-1">Monto (COP)</label>
-                            <input type="number" id="mov-monto" placeholder="Ej. 300000" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white shadow-inner">
+                            <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Monto (COP)</label>
+                            <input type="number" id="mov-monto" placeholder="Ej. 300000" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3 py-2.5 text-xs text-[var(--text-main)] shadow-inner">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-400 mb-1">Descripción</label>
-                            <input type="text" id="mov-desc" placeholder="Ej. Mercado, transporte..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white shadow-inner">
+                            <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Descripción</label>
+                            <input type="text" id="mov-desc" placeholder="Ej. Mercado, transporte..." class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3 py-2.5 text-xs text-[var(--text-main)] shadow-inner">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-400 mb-1">Ítem Destino (Bolsillo)</label>
-                            <select id="mov-categoria" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white cursor-pointer shadow-inner"></select>
+                            <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Ítem Destino (Bolsillo)</label>
+                            <select id="mov-categoria" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3 py-2.5 text-xs text-[var(--text-main)] cursor-pointer shadow-inner"></select>
                         </div>
                     </div>
-                    <div class="mt-3 flex justify-end">
-                        <button onclick="registrarMovimientoDiario()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-2 px-5 rounded-xl text-xs transition-all flex items-center gap-2 cursor-pointer shadow-md hover:scale-[1.02]">
-                            <i class="fa-solid fa-plus"></i> Guardar Movimiento
+                    <div class="mt-4 flex justify-end">
+                        <button onclick="registrarMovimientoDiario()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-2.5 px-6 rounded-xl text-xs transition-all flex items-center gap-2 cursor-pointer shadow-md hover:-translate-y-0.5 hover:scale-[1.02]">
+                            <i class="fa-solid fa-plus"></i> Guardar Movimiento Transaccional
                         </button>
                     </div>
                 </section>
             </div>
 
-            <!-- GUÍA DE MANEJO DE DINERO -->
-            <section class="fintech-card scroll-reveal-fx rounded-2xl p-5 space-y-3">
+            <!-- MÓDULO 1: COMPROBANTES DE DISTRIBUCIÓN DE INGRESO COMÚN (SOLO INGRESOS MASIVOS COMUNES) -->
+            <section id="seccion-comprobantes-comunes" class="fintech-card scroll-reveal-fx rounded-3xl p-6 space-y-4">
                 <div class="flex justify-between items-center">
-                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-file-invoice text-sky-400"></i> Guía de Manejo de Dinero y Distribución en Bolsillos
+                    <h3 class="text-sm font-bold text-[var(--text-main)] flex items-center gap-2">
+                        <i class="fa-solid fa-file-invoice text-sky-400"></i> Comprobantes de Distribución de Ingreso Común
                     </h3>
-                    <span id="rol-guia-texto" class="text-[10px] text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-full border border-sky-500/20 font-bold">Comprobantes Oficiales</span>
+                    <span class="text-[10px] text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20 font-bold">Oficial Común</span>
                 </div>
-                <p class="text-xs text-slate-400">Comprobantes de monetizaciones automáticas e ingresos extra personales según privilegios.</p>
-                <div id="contenedor-historial-distribucion" class="space-y-3 max-h-80 overflow-y-auto pr-1">
-                    <p class="text-xs text-slate-500 italic text-center py-4">Cargando comprobantes...</p>
+                <div id="contenedor-historial-distribucion" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                    <p class="text-xs text-[var(--text-muted)] italic text-center py-4">Cargando comprobantes...</p>
                 </div>
             </section>
 
-            <!-- HISTORIAL DE MOVIMIENTOS DETALLADO -->
-            <section class="fintech-card scroll-reveal-fx rounded-2xl p-5 space-y-3">
+            <!-- MÓDULO 2: DISTRIBUCIÓN DE INGRESOS INDIVIDUALES -->
+            <section id="seccion-ingresos-individuales" class="fintech-card scroll-reveal-fx rounded-3xl p-6 space-y-4">
                 <div class="flex justify-between items-center">
-                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                    <h3 class="text-sm font-bold text-[var(--text-main)] flex items-center gap-2">
+                        <i class="fa-solid fa-user-tag text-emerald-400"></i> Distribución de Ingresos Individuales
+                    </h3>
+                    <span class="text-[10px] text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 font-bold">Individual</span>
+                </div>
+                <div id="contenedor-ingresos-individuales" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                    <p class="text-xs text-[var(--text-muted)] italic text-center py-4">No hay ingresos individuales registrados.</p>
+                </div>
+            </section>
+
+            <!-- HISTORIAL DE MOVIMIENTOS -->
+            <section id="seccion-historial-movimientos-wrapper" class="fintech-card scroll-reveal-fx rounded-3xl p-6 space-y-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-sm font-bold text-[var(--text-main)] flex items-center gap-2">
                         <i class="fa-solid fa-list-check text-amber-400"></i> Historial de Movimientos (<span id="rol-historial-texto">COMUN</span>)
                     </h3>
-                    <span class="text-[10px] text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20 font-bold">Pagos y Abonos</span>
+                    <span class="text-[10px] text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20 font-bold">Auditoría</span>
                 </div>
                 <div id="contenedor-historial-egresos" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-                    <p class="text-xs text-slate-500 italic text-center py-4">No hay movimientos registrados aún en esta vista.</p>
+                    <p class="text-xs text-[var(--text-muted)] italic text-center py-4">No hay movimientos registrados.</p>
                 </div>
             </section>
 
         </main>
     </div>
 
-    <!-- MODAL EDICIÓN / CREACIÓN -->
-    <div id="modal-item" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="fintech-card rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
-            <h3 id="modal-titulo" class="text-base font-bold text-white">Editar Ítem</h3>
+    <!-- MODAL EDITAR COMPROBANTE COMÚN (SUMA CERO + REASIGNACIÓN POR DELTA) -->
+    <div id="modal-editar-comprobante" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="fintech-card rounded-3xl p-6 max-w-xl w-full shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-[var(--card-border)] pb-3">
+                <div>
+                    <h3 class="text-base font-bold text-[var(--text-main)] flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-sky-400"></i> Ajustar Distribución del Comprobante
+                    </h3>
+                    <p id="edit-comp-meta" class="text-[11px] text-[var(--text-muted)] mt-0.5 font-mono">Total oficial: $0 COP</p>
+                </div>
+                <button onclick="cerrarModalComprobante()" class="text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <input type="hidden" id="edit-comp-id">
+
+            <div id="edit-comp-renglones" class="space-y-2.5"></div>
+
+            <div class="bg-[var(--input-bg)] border border-[var(--card-border)] rounded-2xl p-3.5 space-y-2.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] block">Reasignar o añadir monto a otro ítem (suma cero)</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="sm:col-span-2">
+                        <select id="edit-comp-nuevo-item" class="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl px-3 py-2 text-xs text-[var(--text-main)] cursor-pointer"></select>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="number" id="edit-comp-nuevo-monto" placeholder="Monto" min="0" class="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl px-3 py-2 text-xs text-[var(--text-main)] font-mono">
+                        <button type="button" onclick="agregarRenglonComprobante()" class="bg-sky-500/20 hover:bg-sky-500/30 text-sky-400 border border-sky-500/40 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer whitespace-nowrap" title="Agregar destino">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-[var(--card-border)]">
+                <div class="text-xs font-mono">
+                    <span class="text-[var(--text-muted)]">Suma actual: </span>
+                    <span id="edit-comp-suma-actual" class="font-bold text-sky-400">$0</span>
+                    <span id="edit-comp-diferencia-badge" class="ml-2 text-[11px] font-semibold"></span>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="cerrarModalComprobante()" class="bg-[var(--input-bg)] border border-[var(--card-border)] text-[var(--text-main)] px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Cancelar</button>
+                    <button onclick="guardarEdicionComprobante()" class="font-bold text-slate-950 px-5 py-2 rounded-xl text-xs cursor-pointer bg-sky-500 hover:bg-sky-400">Guardar Cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CONFIG PRO -->
+    <div id="modal-admin" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="fintech-card rounded-3xl p-6 max-w-2xl w-full shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-[var(--card-border)] pb-3">
+                <h3 class="text-base font-bold text-[var(--text-main)] flex items-center gap-2">
+                    <i class="fa-solid fa-gears text-sky-400"></i> Panel de Configuración Pro & Analítica
+                </h3>
+                <button onclick="cerrarModalAdmin()" class="text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="bg-[var(--input-bg)] border border-[var(--card-border)] rounded-2xl p-4">
+                    <span class="text-[10px] text-[var(--text-muted)] block uppercase font-bold">Tasa de Ahorro Actual</span>
+                    <h4 id="stat-tasa-ahorro" class="text-lg font-black text-sky-400 font-mono mt-1">0%</h4>
+                    <span class="text-[10px] text-[var(--text-muted)]">Respecto al total ingresado</span>
+                </div>
+                <div class="bg-[var(--input-bg)] border border-[var(--card-border)] rounded-2xl p-4">
+                    <span class="text-[10px] text-[var(--text-muted)] block uppercase font-bold">Proyección Cierre Mes</span>
+                    <h4 id="stat-proyeccion-mes" class="text-lg font-black text-emerald-400 font-mono mt-1">$0 COP</h4>
+                    <span class="text-[10px] text-[var(--text-muted)]">Estimado a 30 días</span>
+                </div>
+                <div class="bg-[var(--input-bg)] border border-[var(--card-border)] rounded-2xl p-4">
+                    <span class="text-[10px] text-[var(--text-muted)] block uppercase font-bold">Salud Financiera</span>
+                    <h4 id="stat-salud-score" class="text-lg font-black text-amber-400 font-mono mt-1">Óptima</h4>
+                    <span class="text-[10px] text-[var(--text-muted)]">Balance de distribución</span>
+                </div>
+            </div>
+
+            <div class="space-y-4 pt-2">
+                <h4 class="text-xs font-bold uppercase text-[var(--text-muted)] tracking-wider">Identidad White-Label & Variables</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Nombre de la Aplicación (Marca)</label>
+                        <input type="text" id="admin-nombre-app" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-main)] shadow-inner">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Nombre Usuario 1 (Admin)</label>
+                        <input type="text" id="admin-nombre-u1" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-main)] shadow-inner">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Nombre Usuario 2</label>
+                        <input type="text" id="admin-nombre-u2" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-main)] shadow-inner">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="cerrarModalAdmin()" class="bg-[var(--input-bg)] border border-[var(--card-border)] text-[var(--text-main)] px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Cancelar</button>
+                <button onclick="guardarConfiguracionAdmin()" class="font-bold text-slate-950 px-5 py-2 rounded-xl text-xs cursor-pointer bg-sky-500 hover:bg-sky-400">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EDICIÓN / CREACIÓN DE ÍTEM -->
+    <div id="modal-item" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="fintech-card rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
+            <h3 id="modal-titulo" class="text-base font-bold text-[var(--text-main)]">Editar Ítem</h3>
             <input type="hidden" id="modal-id">
             <div>
-                <label class="block text-xs font-semibold text-slate-400 mb-1">Concepto</label>
-                <input type="text" id="modal-concepto" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Concepto</label>
+                <input type="text" id="modal-concepto" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3 py-2 text-xs text-[var(--text-main)]">
             </div>
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Monto Estimado (COP)</label>
-                    <input type="number" id="modal-monto" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                    <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Monto Estimado (COP)</label>
+                    <input type="number" id="modal-monto" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3 py-2 text-xs text-[var(--text-main)]">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Distribuido / Reunido (COP)</label>
-                    <input type="number" id="modal-ejecutado" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="0">
+                    <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Reunido (COP)</label>
+                    <input type="number" id="modal-ejecutado" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3 py-2 text-xs text-[var(--text-main)]" placeholder="0">
                 </div>
+            </div>
+            <div>
+                <div class="flex justify-between items-center mb-1">
+                    <label class="text-xs font-semibold text-[var(--text-muted)]">Porcentaje Fijo de Distribución</label>
+                    <span id="slider-val-label" class="text-xs font-mono font-bold text-sky-400">0%</span>
+                </div>
+                <input type="range" id="modal-porcentaje-fijo" min="0" max="100" value="0" class="w-full accent-sky-400 cursor-pointer" oninput="document.getElementById('slider-val-label').innerText = this.value + '%'">
             </div>
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Día Límite (1-31)</label>
-                    <input type="number" id="modal-dia" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" min="1" max="31">
+                    <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Día Límite (1-31)</label>
+                    <input type="number" id="modal-dia" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3 py-2 text-xs text-[var(--text-main)]" min="1" max="31">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Prioridad</label>
-                    <select id="modal-prioridad" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white cursor-pointer">
+                    <label class="block text-xs font-semibold text-[var(--text-muted)] mb-1">Prioridad</label>
+                    <select id="modal-prioridad" class="w-full bg-[var(--input-bg)] border border-[var(--card-border)] rounded-xl px-3 py-2 text-xs text-[var(--text-main)] cursor-pointer">
                         <option value="1">Alta (1)</option>
                         <option value="2">Media (2)</option>
                         <option value="3">Ahorro (3)</option>
@@ -346,8 +595,8 @@
                 </div>
             </div>
             <div class="flex justify-end gap-2 pt-2">
-                <button onclick="cerrarModal()" class="bg-slate-950 border border-slate-800 text-slate-300 hover:text-white px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Cancelar</button>
-                <button onclick="guardarItemModal()" class="font-bold text-slate-950 px-4 py-2 rounded-xl text-xs cursor-pointer bg-sky-500 hover:bg-sky-400">Guardar Cambios</button>
+                <button onclick="cerrarModal()" class="bg-[var(--input-bg)] border border-[var(--card-border)] text-[var(--text-main)] px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Cancelar</button>
+                <button onclick="guardarItemModal()" class="font-bold text-slate-950 px-4 py-2 rounded-xl text-xs cursor-pointer bg-sky-500 hover:bg-sky-400">Guardar</button>
             </div>
         </div>
     </div>
@@ -360,65 +609,167 @@
         let usuarioActual = null;
         let tabActual = 'COMUN';
         let datosPresupuesto = [];
+        let historialComprobantesCache = [];
+        let edicionComprobanteEstado = { id: null, montoTotal: 0, fecha: '', fuente: '', originales: [], renglones: [] };
         let pinIngresado = '';
+        
+        let configGlobal = {
+            nombreApp: 'JLZ & MG PRO',
+            nombreU1: 'Julián',
+            nombreU2: 'Madeleine'
+        };
 
         function cambiarTemaVisual(tema) {
             document.body.setAttribute('data-theme', tema);
             localStorage.setItem('jlz_theme', tema);
+            construirTabsSegunRol();
+            if (tabActual) actualizarEstilosTabs(tabActual);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('jlz_theme') || 'slate';
+            const savedTheme = localStorage.getItem('jlz_theme') || 'dark-pro';
             document.body.setAttribute('data-theme', savedTheme);
             const selector = document.getElementById('theme-selector');
             if (selector) selector.value = savedTheme;
+            cargarConfiguracionLocal();
+            inicializarEfectoDestello();
         });
 
-        // TECLADO PIN
-        function agregarDigitoPin(digito) {
-            if (pinIngresado.length < 4) {
-                pinIngresado += digito;
-                actualizarPuntosPin();
-                if (pinIngresado.length === 4) {
-                    verificarPin();
-                }
+        // EFECTO DESTELLO (SPOTLIGHT + BORDE ILUMINADO) GLOBAL PARA TARJETAS Y MODALES
+        function inicializarEfectoDestello() {
+            const cards = document.querySelectorAll('.fintech-card');
+            cards.forEach(card => {
+                if (card.dataset.spotlightBound) return;
+                card.dataset.spotlightBound = 'true';
+
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+                });
+
+                card.addEventListener('touchmove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const touch = e.touches[0];
+                    card.style.setProperty('--x', `${touch.clientX - rect.left}px`);
+                    card.style.setProperty('--y', `${touch.clientY - rect.top}px`);
+                    card.classList.add('touch-active');
+                }, { passive: true });
+
+                card.addEventListener('touchstart', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const touch = e.touches[0];
+                    card.style.setProperty('--x', `${touch.clientX - rect.left}px`);
+                    card.style.setProperty('--y', `${touch.clientY - rect.top}px`);
+                    card.classList.add('touch-active');
+                }, { passive: true });
+
+                card.addEventListener('touchend', () => {
+                    setTimeout(() => card.classList.remove('touch-active'), 400);
+                });
+            });
+        }
+
+        function cargarConfiguracionLocal() {
+            const guardado = localStorage.getItem('jlz_config_global');
+            if (guardado) { try { configGlobal = JSON.parse(guardado); } catch(e) {} }
+            aplicarConfiguracionUI();
+        }
+
+        function aplicarConfiguracionUI() {
+            document.getElementById('html-title-brand').innerText = configGlobal.nombreApp;
+            document.getElementById('lock-app-title').innerText = configGlobal.nombreApp;
+            document.getElementById('header-brand-title').innerText = configGlobal.nombreApp;
+            document.getElementById('admin-nombre-app').value = configGlobal.nombreApp;
+            document.getElementById('admin-nombre-u1').value = configGlobal.nombreU1;
+            document.getElementById('admin-nombre-u2').value = configGlobal.nombreU2;
+            poblarSelectPropietarioIndividual();
+        }
+
+        function poblarSelectPropietarioIndividual() {
+            const selectInd = document.getElementById('ind-propietario');
+            if (!selectInd) return;
+            if (usuarioActual === 'JULIAN') {
+                selectInd.innerHTML = `
+                    <option value="JULIAN">👤 ${configGlobal.nombreU1}</option>
+                    <option value="MADELEINE">💎 ${configGlobal.nombreU2}</option>
+                `;
+            } else {
+                selectInd.innerHTML = `
+                    <option value="MADELEINE">💎 ${configGlobal.nombreU2}</option>
+                `;
             }
         }
 
+        async function guardarConfiguracionAdmin() {
+            configGlobal.nombreApp = document.getElementById('admin-nombre-app').value || 'FINANCIAL PRO';
+            configGlobal.nombreU1 = document.getElementById('admin-nombre-u1').value || 'Julián';
+            configGlobal.nombreU2 = document.getElementById('admin-nombre-u2').value || 'Madeleine';
+
+            localStorage.setItem('jlz_config_global', JSON.stringify(configGlobal));
+            aplicarConfiguracionUI();
+            construirTabsSegunRol();
+            cerrarModalAdmin();
+            alert('¡Configuración guardada!');
+        }
+
+        function abrirModalAdmin() {
+            aplicarConfiguracionUI();
+            calcularMetricasSaludFinanciera();
+            document.getElementById('modal-admin').classList.remove('hidden');
+            setTimeout(inicializarEfectoDestello, 50);
+        }
+
+        function cerrarModalAdmin() {
+            document.getElementById('modal-admin').classList.add('hidden');
+        }
+
+        function calcularMetricasSaludFinanciera() {
+            let totalEstimado = datosPresupuesto.reduce((acc, i) => acc + (Number(i.monto_estimado) || 0), 0);
+            let totalEjecutado = datosPresupuesto.reduce((acc, i) => acc + (Number(i.monto_ejecutado) || 0), 0);
+            let tasaAhorro = totalEstimado > 0 ? Math.round((totalEjecutado / totalEstimado) * 100) : 0;
+            document.getElementById('stat-tasa-ahorro').innerText = `${tasaAhorro}%`;
+            document.getElementById('stat-proyeccion-mes').innerText = `$${Math.round(totalEjecutado * 1.2).toLocaleString()} COP`;
+            document.getElementById('stat-salud-score').innerText = tasaAhorro >= 50 ? 'Excelente' : 'Estable';
+        }
+
+        // TECLADO FISICO Y BOTONES DIGITALES PIN
+        function agregarDigitoPin(digito) {
+            if (pinIngresado.length < 4) {
+                pinIngresado += String(digito);
+                actualizarPuntosPin();
+                if (pinIngresado.length === 4) setTimeout(() => { verificarPin(); }, 150);
+            }
+        }
         function borrarDigitoPin() {
-            pinIngresado = pinIngresado.slice(0, -1);
-            actualizarPuntosPin();
-            document.getElementById('pin-error').classList.add('hidden');
+            if (pinIngresado.length > 0) { pinIngresado = pinIngresado.slice(0, -1); actualizarPuntosPin(); }
         }
-
-        function limpiarPin() {
-            pinIngresado = '';
-            actualizarPuntosPin();
-            document.getElementById('pin-error').classList.add('hidden');
-        }
-
+        function limpiarPin() { pinIngresado = ''; actualizarPuntosPin(); }
         function actualizarPuntosPin() {
             const dots = document.querySelectorAll('.pin-dot');
             dots.forEach((dot, index) => {
                 if (index < pinIngresado.length) {
-                    dot.classList.remove('bg-slate-900', 'border-slate-700');
-                    dot.classList.add('bg-sky-400', 'border-sky-300', 'shadow-md', 'shadow-sky-500/50');
+                    dot.className = "pin-dot w-4 h-4 rounded-full bg-sky-400 border border-sky-300 shadow-md shadow-sky-500/50 transition-all";
                 } else {
-                    dot.classList.remove('bg-sky-400', 'border-sky-300', 'shadow-md', 'shadow-sky-500/50');
-                    dot.classList.add('bg-slate-900', 'border-slate-700');
+                    dot.className = "pin-dot w-4 h-4 rounded-full bg-slate-900 border border-slate-700 transition-all";
                 }
             });
         }
+        window.addEventListener('keydown', (e) => {
+            const lockScreen = document.getElementById('lock-screen');
+            if (lockScreen && !lockScreen.classList.contains('hidden')) {
+                if (!isNaN(e.key) && e.key >= '0' && e.key <= '9') agregarDigitoPin(e.key);
+                else if (e.key === 'Backspace') borrarDigitoPin();
+            }
+        });
 
         function verificarPin() {
             if (pinIngresado === '0328') {
                 usuarioActual = 'JULIAN';
-                tabActual = 'COMUN';
-                iniciarSesionExitosa('Julián (Acceso Total)');
+                iniciarSesionExitosa(`${configGlobal.nombreU1} (Admin)`);
             } else if (pinIngresado === '2803') {
                 usuarioActual = 'MADELEINE';
-                tabActual = 'COMUN';
-                iniciarSesionExitosa('Madeleine Gómez');
+                iniciarSesionExitosa(configGlobal.nombreU2);
             } else {
                 document.getElementById('pin-error').classList.remove('hidden');
                 setTimeout(() => { limpiarPin(); }, 800);
@@ -428,46 +779,53 @@
         function iniciarSesionExitosa(nombre) {
             document.getElementById('lock-screen').classList.add('hidden');
             document.getElementById('main-app').classList.remove('hidden');
-            document.getElementById('user-welcome').innerText = `Sesión activa: ${nombre}`;
+            document.getElementById('user-welcome').innerText = `Sesión: ${nombre}`;
+            if (usuarioActual === 'JULIAN') {
+                document.getElementById('btn-icon-admin').classList.remove('hidden');
+            }
+            poblarSelectPropietarioIndividual();
             construirTabsSegunRol();
             inicializarSupabase();
+            setTimeout(inicializarEfectoDestello, 100);
         }
 
         function construirTabsSegunRol() {
             const container = document.getElementById('tabs-container');
+            if (!usuarioActual) return;
             if (usuarioActual === 'JULIAN') {
                 container.innerHTML = `
-                    <button onclick="cambiarTab('COMUN')" id="btn-comun" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-lg bg-slate-900 text-white border border-slate-700 cursor-pointer shadow-sm">
-                        <i class="fa-solid fa-house-chimney mr-1.5 text-sky-400"></i> Gastos Comunes
-                    </button>
-                    <button onclick="cambiarTab('JULIAN')" id="btn-julian" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-lg bg-slate-950 text-slate-400 hover:text-white border border-transparent cursor-pointer">
-                        <i class="fa-solid fa-user mr-1.5 text-slate-500"></i> Julián
-                    </button>
-                    <button onclick="cambiarTab('MADELEINE')" id="btn-madeleine" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-lg bg-slate-950 text-slate-400 hover:text-white border border-transparent cursor-pointer">
-                        <i class="fa-solid fa-gem mr-1.5 text-slate-500"></i> Madeleine
-                    </button>
-                    <button onclick="cambiarTab('ACCIONES')" id="btn-acciones" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-lg bg-slate-950 text-slate-300 hover:text-white border border-transparent cursor-pointer">
-                        <i class="fa-solid fa-sliders mr-1.5 text-amber-400"></i> Registrar / Acciones
-                    </button>
+                    <button onclick="cambiarTab('COMUN')" id="btn-comun" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-xl border border-transparent cursor-pointer">Comunes</button>
+                    <button onclick="cambiarTab('JULIAN')" id="btn-julian" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-xl border border-transparent cursor-pointer">${configGlobal.nombreU1}</button>
+                    <button onclick="cambiarTab('MADELEINE')" id="btn-madeleine" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-xl border border-transparent cursor-pointer">${configGlobal.nombreU2}</button>
+                    <button onclick="cambiarTab('ACCIONES')" id="btn-acciones" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-xl border border-transparent cursor-pointer">Registrar</button>
                 `;
             } else {
                 container.innerHTML = `
-                    <button onclick="cambiarTab('COMUN')" id="btn-comun" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-lg bg-slate-900 text-white border border-slate-700 cursor-pointer shadow-sm">
-                        <i class="fa-solid fa-house-chimney mr-1.5 text-sky-400"></i> Gastos Comunes
-                    </button>
-                    <button onclick="cambiarTab('MADELEINE')" id="btn-madeleine" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-lg bg-slate-950 text-slate-400 hover:text-white border border-transparent cursor-pointer">
-                        <i class="fa-solid fa-gem mr-1.5 text-slate-500"></i> Madeleine
-                    </button>
-                    <button onclick="cambiarTab('ACCIONES')" id="btn-acciones" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-lg bg-slate-950 text-slate-300 hover:text-white border border-transparent cursor-pointer">
-                        <i class="fa-solid fa-sliders mr-1.5 text-amber-400"></i> Registrar / Acciones
-                    </button>
+                    <button onclick="cambiarTab('COMUN')" id="btn-comun" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-xl border border-transparent cursor-pointer">Comunes</button>
+                    <button onclick="cambiarTab('MADELEINE')" id="btn-madeleine" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-xl border border-transparent cursor-pointer">${configGlobal.nombreU2}</button>
+                    <button onclick="cambiarTab('ACCIONES')" id="btn-acciones" class="tab-btn px-3.5 py-1.5 font-bold text-xs rounded-xl border border-transparent cursor-pointer">Registrar</button>
                 `;
+            }
+            actualizarEstilosTabs(tabActual || 'COMUN');
+        }
+
+        function actualizarEstilosTabs(propietario) {
+            ['comun', 'julian', 'madeleine', 'acciones'].forEach(tab => {
+                const btn = document.getElementById(`btn-${tab}`);
+                if (btn) {
+                    btn.className = "tab-btn px-3.5 py-1.5 font-bold text-xs rounded-xl bg-[var(--input-bg)] text-[var(--text-muted)] hover:text-[var(--text-main)] border border-[var(--card-border)] cursor-pointer";
+                }
+            });
+            const activeBtn = document.getElementById(`btn-${propietario.toLowerCase()}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn px-3.5 py-1.5 font-bold text-xs rounded-xl bg-[var(--tab-active-bg)] text-[var(--tab-active-text)] border border-sky-400/50 cursor-pointer shadow-md";
             }
         }
 
         function bloquearApp() {
             document.getElementById('main-app').classList.add('hidden');
             document.getElementById('lock-screen').classList.remove('hidden');
+            document.getElementById('btn-icon-admin').classList.add('hidden');
             limpiarPin();
             usuarioActual = null;
         }
@@ -478,64 +836,35 @@
                 await cargarPresupuestos();
                 await cargarHistorialSupabase();
                 await cargarMovimientosDiariosSupabase();
-            } catch (e) {
-                console.error('Error de conexión:', e);
-            }
+            } catch (e) { console.error(e); }
         }
 
         async function cargarPresupuestos() {
             if (!supabaseClient) return;
-            const { data, error } = await supabaseClient
-                .from('presupuestos')
-                .select('*')
-                .order('dia_limite', { ascending: true });
-
-            if (error) {
-                console.error('Error al cargar presupuestos:', error);
-                return;
-            }
-
+            const { data } = await supabaseClient.from('presupuestos').select('*').order('dia_limite', { ascending: true });
             datosPresupuesto = data || [];
-            
-            const tieneExtra = datosPresupuesto.some(i => i.propietario.toUpperCase() === 'COMUN' && i.concepto.toLowerCase().includes('extra'));
-            if (!tieneExtra) {
-                await supabaseClient.from('presupuestos').insert([{
-                    propietario: 'COMUN', concepto: 'EXTRA (Hormiga/Faltantes)', monto_estimado: 500000, monto_ejecutado: 0, monto_pagado: 0, tipo_fecha: 'FIXED', dia_limite: 1, prioridad: 2
-                }]);
-                await cargarPresupuestos();
-                return;
-            }
-
             poblarSelectCategoriasLimpio();
             renderizarTabla();
             actualizarTarjetaDineroDisponible();
+            setTimeout(inicializarEfectoDestello, 100);
         }
 
         function poblarSelectCategoriasLimpio() {
             const select = document.getElementById('mov-categoria');
             select.innerHTML = '';
-
-            const grupos = {
-                'COMUN': '🏛️ Gastos Comunes',
-                'JULIAN': '👤 Bolsillos de Julián',
-                'MADELEINE': '💎 Bolsillos de Madeleine'
-            };
-
+            const grupos = { 'COMUN': '🏛️ Comunes', 'JULIAN': `👤 ${configGlobal.nombreU1}`, 'MADELEINE': `💎 ${configGlobal.nombreU2}` };
             Object.keys(grupos).forEach(rolKey => {
                 if (usuarioActual !== 'JULIAN' && rolKey === 'JULIAN') return;
-
                 const itemsGrupo = datosPresupuesto.filter(i => i.propietario.toUpperCase() === rolKey);
                 if (itemsGrupo.length > 0) {
                     const optgroup = document.createElement('optgroup');
                     optgroup.label = grupos[rolKey];
-                    
                     itemsGrupo.forEach(item => {
                         const opt = document.createElement('option');
                         opt.value = item.id;
                         opt.textContent = item.concepto;
                         optgroup.appendChild(opt);
                     });
-
                     select.appendChild(optgroup);
                 }
             });
@@ -543,83 +872,142 @@
 
         function cambiarTab(propietario) {
             tabActual = propietario;
-            ['comun', 'julian', 'madeleine', 'acciones'].forEach(tab => {
-                const btn = document.getElementById(`btn-${tab}`);
-                if (btn) btn.className = "tab-btn px-3.5 py-1.5 font-bold text-xs rounded-lg bg-slate-950 text-slate-400 hover:text-white border border-transparent cursor-pointer";
-            });
-
-            const activeBtn = document.getElementById(`btn-${propietario.toLowerCase()}`);
-            if (activeBtn) activeBtn.className = "tab-btn px-3.5 py-1.5 font-bold text-xs rounded-lg bg-slate-900 text-white border border-slate-700 cursor-pointer shadow-sm";
+            actualizarEstilosTabs(propietario);
 
             const vistaPresupuesto = document.getElementById('vista-presupuesto');
             const vistaAcciones = document.getElementById('vista-acciones');
             const btnNuevoItem = document.getElementById('btn-nuevo-item-tab');
+            const rolTexto = document.getElementById('rol-historial-texto');
+            const wrapperHistorialMov = document.getElementById('seccion-historial-movimientos-wrapper');
 
             if (propietario === 'ACCIONES') {
                 vistaPresupuesto.classList.add('hidden');
                 vistaAcciones.classList.remove('hidden');
+                vistaAcciones.classList.remove('vista-animada');
+                void vistaAcciones.offsetWidth;
+                vistaAcciones.classList.add('vista-animada');
                 btnNuevoItem.classList.add('hidden');
-                document.getElementById('rol-historial-texto').innerText = 'COMUN';
+                if (wrapperHistorialMov) wrapperHistorialMov.classList.add('hidden');
             } else {
                 vistaPresupuesto.classList.remove('hidden');
+                vistaPresupuesto.classList.remove('vista-animada');
+                void vistaPresupuesto.offsetWidth;
+                vistaPresupuesto.classList.add('vista-animada');
                 vistaAcciones.classList.add('hidden');
                 btnNuevoItem.classList.remove('hidden');
-
-                document.getElementById('titulo-seccion').innerText = `Presupuesto ${propietario}`;
-                document.getElementById('rol-historial-texto').innerText = propietario;
+                btnNuevoItem.classList.add('flex');
+                if (wrapperHistorialMov) wrapperHistorialMov.classList.remove('hidden');
+                document.getElementById('titulo-seccion').innerText = `Presupuesto ${propietario === 'JULIAN' ? configGlobal.nombreU1 : propietario === 'MADELEINE' ? configGlobal.nombreU2 : 'Común'}`;
+                if (rolTexto) rolTexto.innerText = propietario === 'JULIAN' ? configGlobal.nombreU1 : propietario === 'MADELEINE' ? configGlobal.nombreU2 : 'COMUN';
             }
-
             actualizarTarjetaDineroDisponible();
             renderizarTabla();
             cargarMovimientosDiariosSupabase();
             cargarHistorialSupabase();
+            setTimeout(inicializarEfectoDestello, 100);
         }
 
+        // BANNER DE 3 BLOQUES: BOLSILLO AISLADO POR PESTAÑA + RITMO DE CIERRE DE MES + FALTANTE Y LIQUIDEZ
         function actualizarTarjetaDineroDisponible() {
-            const tituloTarjeta = document.getElementById('titulo-tarjeta-disponible');
+            const tituloBolsilloEl = document.getElementById('titulo-tarjeta-disponible');
             const montoDisponibleEl = document.getElementById('monto-dinero-disponible');
-            const limiteDiarioEl = document.getElementById('monto-limite-diario');
             const subDetalleEl = document.getElementById('sub-disponible-detalle');
+            const estadoRitmoEl = document.getElementById('estado-ritmo-mes');
+            const detalleRitmoEl = document.getElementById('detalle-ritmo-mes');
+            const montoFaltanteEl = document.getElementById('monto-faltante-seccion');
+            const limiteDiarioEl = document.getElementById('monto-limite-diario');
 
-            let itemExtra = null;
-            if (tabActual === 'COMUN' || tabActual === 'ACCIONES') {
-                itemExtra = datosPresupuesto.find(i => i.propietario.toUpperCase() === 'COMUN' && i.concepto.toLowerCase().includes('extra'));
-                tituloTarjeta.innerHTML = `<i class="fa-solid fa-wallet text-sky-400 mr-1.5"></i> Bolsillo Común: Extra / Hormiga`;
-                limiteDiarioEl.innerText = `Fondo Operativo`;
-            } else if (tabActual === 'JULIAN') {
-                itemExtra = datosPresupuesto.find(i => i.propietario.toUpperCase() === 'JULIAN' && (i.concepto.toLowerCase().includes('extra') || i.concepto.toLowerCase().includes('gastos')));
-                tituloTarjeta.innerHTML = `<i class="fa-solid fa-wallet text-sky-400 mr-1.5"></i> Bolsillo Personal: Julián`;
-            } else if (tabActual === 'MADELEINE') {
-                itemExtra = datosPresupuesto.find(i => i.propietario.toUpperCase() === 'MADELEINE' && (i.concepto.toLowerCase().includes('extra') || i.concepto.toLowerCase().includes('gastos')));
-                tituloTarjeta.innerHTML = `<i class="fa-solid fa-wallet text-sky-400 mr-1.5"></i> Bolsillo Personal: Madeleine`;
+            const rolActivo = tabActual === 'ACCIONES' ? 'COMUN' : tabActual.toUpperCase();
+            const itemsRol = datosPresupuesto.filter(i => String(i.propietario || '').toUpperCase() === rolActivo);
+
+            // 1. BOLSILLO EXCLUSIVO DEL ROL ACTIVO (SIN MEZCLAR COMÚN / JULIÁN / MADELEINE)
+            let bolsilloItem = null;
+            let etiquetaBolsillo = '';
+
+            if (rolActivo === 'COMUN') {
+                etiquetaBolsillo = '<i class="fa-solid fa-wallet text-sky-400"></i> Bolsillo Común: Extra / Hormiga';
+                bolsilloItem = itemsRol.find(i => {
+                    const c = String(i.concepto || '').toLowerCase();
+                    return c.includes('extra') || c.includes('hormiga');
+                });
+            } else if (rolActivo === 'JULIAN') {
+                etiquetaBolsillo = `<i class="fa-solid fa-wallet text-sky-400"></i> Bolsillo Otros Gastos ${configGlobal.nombreU1}`;
+                bolsilloItem = itemsRol.find(i => {
+                    const c = String(i.concepto || '').toLowerCase();
+                    return c.includes('otros') || c.includes('extra') || c.includes('hormiga');
+                }) || itemsRol[0] || null;
+            } else if (rolActivo === 'MADELEINE') {
+                etiquetaBolsillo = `<i class="fa-solid fa-wallet text-sky-400"></i> Bolsillo Otros Gastos ${configGlobal.nombreU2}`;
+                bolsilloItem = itemsRol.find(i => {
+                    const c = String(i.concepto || '').toLowerCase();
+                    return c.includes('otros') || c.includes('extra') || c.includes('hormiga');
+                }) || itemsRol[0] || null;
             }
 
-            const reunido = itemExtra ? (Number(itemExtra.monto_ejecutado) || 0) : 0;
-            const gastado = itemExtra ? (Number(itemExtra.monto_pagado) || 0) : 0;
-            const disponibleReal = Math.max(0, reunido - gastado);
+            tituloBolsilloEl.innerHTML = etiquetaBolsillo;
+            const reunidoBolsillo = bolsilloItem ? (Number(bolsilloItem.monto_ejecutado) || 0) : 0;
+            const gastadoBolsillo = bolsilloItem ? (Number(bolsilloItem.monto_pagado) || 0) : 0;
+            const disponibleBolsillo = Math.max(0, reunidoBolsillo - gastadoBolsillo);
 
-            montoDisponibleEl.innerText = `$${disponibleReal.toLocaleString()} COP`;
-            subDetalleEl.innerText = `Reunido: $${reunido.toLocaleString()} | Salidas: $${gastado.toLocaleString()}`;
+            montoDisponibleEl.innerText = `$${disponibleBolsillo.toLocaleString()} COP`;
+            subDetalleEl.innerText = bolsilloItem
+                ? `${bolsilloItem.concepto}: Reunido $${reunidoBolsillo.toLocaleString()} | Salidas $${gastadoBolsillo.toLocaleString()}`
+                : `Sin ítem de bolsillo asignado en ${rolActivo === 'JULIAN' ? configGlobal.nombreU1 : rolActivo === 'MADELEINE' ? configGlobal.nombreU2 : 'Comunes'}`;
 
-            if (tabActual !== 'COMUN' && tabActual !== 'ACCIONES') {
-                limiteDiarioEl.innerText = `$${Math.round(disponibleReal / 30).toLocaleString()} COP / día`;
+            // 2. CÁLCULO OBJETIVO DEL RITMO DE CIERRE DE MES VS. CUMPLIMIENTO DEL ROL ACTIVO
+            const totalEstimadoRol = itemsRol.reduce((acc, i) => acc + (Number(i.monto_estimado) || 0), 0);
+            const totalReunidoRol = itemsRol.reduce((acc, i) => acc + (Number(i.monto_ejecutado) || 0), 0);
+            const totalPagadoRol = itemsRol.reduce((acc, i) => acc + (Number(i.monto_pagado) || 0), 0);
+
+            const pctCumplimientoRol = totalEstimadoRol > 0 ? Math.min(Math.round((totalReunidoRol / totalEstimadoRol) * 100), 100) : 0;
+            const faltantePorReunir = Math.max(0, totalEstimadoRol - totalReunidoRol);
+            const saldoPorEjecutar = Math.max(0, totalReunidoRol - totalPagadoRol);
+
+            const hoy = new Date();
+            const diaActual = hoy.getDate();
+            const diasEnMes = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0).getDate();
+            const diasRestantes = Math.max(0, diasEnMes - diaActual);
+            const pctMesTranscurrido = Math.round((diaActual / diasEnMes) * 100);
+            const brechaRitmo = pctCumplimientoRol - pctMesTranscurrido;
+
+            const nombreRolCorto = rolActivo === 'JULIAN' ? configGlobal.nombreU1 : rolActivo === 'MADELEINE' ? configGlobal.nombreU2 : 'Comunes';
+
+            if (totalEstimadoRol === 0) {
+                estadoRitmoEl.innerText = `Sin meta estimada en ${nombreRolCorto}`;
+                estadoRitmoEl.className = 'text-sm font-black text-[var(--text-muted)] mt-1.5 leading-snug';
+                detalleRitmoEl.innerText = `Día ${diaActual}/${diasEnMes} (${diasRestantes} días restantes). Agrega ítems con monto estimado para medir el ritmo.`;
+            } else if (pctCumplimientoRol >= 100) {
+                estadoRitmoEl.innerText = `${nombreRolCorto} al 100% cubierto`;
+                estadoRitmoEl.className = 'text-sm font-black text-emerald-400 mt-1.5 leading-snug';
+                detalleRitmoEl.innerText = `Meta reunida por completo con ${diasRestantes} días por delante; revisa ejecuciones pendientes.`;
+            } else if (diasRestantes <= 5 && brechaRitmo < 0) {
+                estadoRitmoEl.innerText = `Cierre próximo: ${nombreRolCorto} en ${pctCumplimientoRol}%`;
+                estadoRitmoEl.className = 'text-sm font-black text-rose-400 mt-1.5 leading-snug';
+                detalleRitmoEl.innerText = `Quedan ${diasRestantes} días (${pctMesTranscurrido}% del mes). Faltan $${faltantePorReunir.toLocaleString()} por reunir; conviene priorizar alta prioridad.`;
+            } else if (brechaRitmo < -10) {
+                estadoRitmoEl.innerText = `Ritmo bajo: ${pctCumplimientoRol}% vs ${pctMesTranscurrido}% mes`;
+                estadoRitmoEl.className = 'text-sm font-black text-amber-400 mt-1.5 leading-snug';
+                detalleRitmoEl.innerText = `${diasRestantes} días restantes. A este ritmo faltarían $${faltantePorReunir.toLocaleString()} para completar ${nombreRolCorto}.`;
+            } else {
+                estadoRitmoEl.innerText = `Ritmo al día: ${pctCumplimientoRol}% vs ${pctMesTranscurrido}% mes`;
+                estadoRitmoEl.className = 'text-sm font-black text-sky-400 mt-1.5 leading-snug';
+                detalleRitmoEl.innerText = `${diasRestantes} días restantes. Avance alineado con el calendario; faltan $${faltantePorReunir.toLocaleString()} de meta.`;
             }
+
+            // 3. FALTANTE POR REUNIR Y LIQUIDEZ POR PAGAR/EJECUTAR DEL ROL ACTIVO
+            montoFaltanteEl.innerText = `$${faltantePorReunir.toLocaleString()} COP`;
+            limiteDiarioEl.innerText = `Reunido sin pagar: $${saldoPorEjecutar.toLocaleString()} COP`;
         }
 
         function renderizarTabla() {
             const tbody = document.getElementById('tabla-presupuesto-body');
             tbody.innerHTML = '';
-
             const rolObjetivo = tabActual === 'ACCIONES' ? 'COMUN' : tabActual;
             const filtrados = datosPresupuesto.filter(item => item.propietario.toUpperCase() === rolObjetivo.toUpperCase());
-            let sumaEstimada = 0;
-            let sumaDistribuida = 0;
+            let sumaEstimada = 0, sumaDistribuida = 0;
 
             if (filtrados.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-500 text-xs">No hay registros cargados.</td></tr>`;
-                document.getElementById('total-seccion').innerText = `Estimado: $0 COP`;
-                document.getElementById('progreso-texto').innerText = `Distribuido: $0 de $0`;
-                document.getElementById('barra-progreso').style.width = '0%';
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-[var(--text-muted)] text-xs">No hay registros.</td></tr>`;
                 return;
             }
 
@@ -627,45 +1015,36 @@
                 const est = Number(item.monto_estimado) || 0;
                 const dis = Number(item.monto_ejecutado) || 0;
                 const pag = Number(item.monto_pagado) || 0;
+                const pct = item.porcentaje_fijo || item.porcentaje || 0;
                 sumaEstimada += est;
                 sumaDistribuida += dis;
 
-                const faltante = Math.max(0, est - dis);
-                const estaCompletado = (est > 0 && pag >= est);
-                const estiloFila = estaCompletado ? 'bg-slate-900/50 border-l-2 border-emerald-500' : '';
-                const iconoChulito = estaCompletado ? '<span class="ml-1.5 text-emerald-400 text-xs" title="Completado"><i class="fa-solid fa-check-double"></i></span>' : '';
-
-                const textoFaltante = estaCompletado 
-                    ? '<span class="text-[11px] text-emerald-400 block font-bold">Completado</span>' 
-                    : `<span class="text-[11px] text-slate-400 block font-normal">Falta: $${faltante.toLocaleString()}</span>`;
-
-                const badgePrioridad = item.prioridad === 1 ? '<span class="bg-rose-500/10 text-rose-400 text-[10px] px-2 py-0.5 rounded border border-rose-500/25 font-bold">Alta (1)</span>' :
-                                       item.prioridad === 2 ? '<span class="bg-amber-500/10 text-amber-400 text-[10px] px-2 py-0.5 rounded border border-amber-500/25 font-bold">Media (2)</span>' :
-                                       '<span class="bg-sky-500/10 text-sky-400 text-[10px] px-2 py-0.5 rounded border border-sky-500/25 font-bold">Ahorro (3)</span>';
+                // COMPLETADO: Cuando pagado, reunido y estimado coinciden / alcanzan la meta estimada
+                const completado = est > 0 && dis >= est && pag >= est;
 
                 const tr = document.createElement('tr');
-                tr.className = `${estiloFila} transition-all duration-200 hover:bg-slate-900/40`;
+                tr.className = `transition-all hover:bg-[var(--input-bg)]/70 ${completado ? 'fila-completada' : ''}`;
                 tr.innerHTML = `
-                    <td class="py-3 px-3 font-semibold text-white text-xs flex items-center">${item.concepto} ${iconoChulito}</td>
-                    <td class="py-3 px-3 font-mono text-xs text-slate-300">$${est.toLocaleString()}</td>
-                    <td class="py-3 px-3 font-mono text-xs text-sky-400 font-medium">
-                        $${dis.toLocaleString()}
-                        ${textoFaltante}
+                    <td class="py-3.5 px-3 font-semibold text-[var(--text-main)] text-xs">
+                        ${item.concepto}
+                        ${completado ? '<span class="inline-flex items-center gap-1 ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><i class="fa-solid fa-circle-check text-emerald-400"></i> Completado</span>' : ''}
                     </td>
-                    <td class="py-3 px-3 font-mono text-xs text-amber-400 font-bold">$${pag.toLocaleString()}</td>
-                    <td class="py-3 px-3 text-slate-300 text-xs font-medium">Día ${item.dia_limite || 'N/A'}</td>
-                    <td class="py-3 px-3">${badgePrioridad}</td>
-                    <td class="py-3 px-3 text-right space-x-1.5">
-                        <button onclick="abrirModalEditar('${item.id}')" class="text-slate-400 hover:text-white p-1 cursor-pointer text-xs transition-colors" title="Editar"><i class="fa-solid fa-pen-to-square"></i></button>
-                        <button onclick="eliminarItem('${item.id}')" class="text-slate-400 hover:text-rose-400 p-1 cursor-pointer text-xs transition-colors" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                    <td class="py-3.5 px-3 font-mono text-xs text-[var(--text-muted)]">$${est.toLocaleString()}</td>
+                    <td class="py-3.5 px-3 font-mono text-xs text-sky-400 font-medium">$${dis.toLocaleString()} <span class="block text-[10px] text-amber-400">Fijo: ${pct}%</span></td>
+                    <td class="py-3.5 px-3 font-mono text-xs text-amber-400 font-bold">$${pag.toLocaleString()}</td>
+                    <td class="py-3.5 px-3 text-[var(--text-muted)] text-xs">Día ${item.dia_limite || 1}</td>
+                    <td class="py-3.5 px-3"><span class="custom-badge text-[10px] px-2 py-0.5 rounded font-bold">P${item.prioridad || 1}</span></td>
+                    <td class="py-3.5 px-3 text-right space-x-1.5">
+                        <button onclick="abrirModalEditar('${item.id}')" class="text-[var(--text-muted)] hover:text-[var(--text-main)] p-1 text-xs cursor-pointer transition-transform hover:scale-110"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="eliminarItem('${item.id}')" class="text-[var(--text-muted)] hover:text-rose-400 p-1 text-xs cursor-pointer transition-transform hover:scale-110"><i class="fa-solid fa-trash"></i></button>
                     </td>
                 `;
                 tbody.appendChild(tr);
             });
 
-            document.getElementById('total-seccion').innerText = `Estimado: $${sumaEstimada.toLocaleString()} COP`;
+            document.getElementById('total-seccion').innerText = `Estimado: $${sumaEstimada.toLocaleString()}`;
             const porcentaje = sumaEstimada > 0 ? Math.min(Math.round((sumaDistribuida / sumaEstimada) * 100), 100) : 0;
-            document.getElementById('progreso-texto').innerText = `Distribuido: $${sumaDistribuida.toLocaleString()} de $${sumaEstimada.toLocaleString()} (${porcentaje}%)`;
+            document.getElementById('progreso-texto').innerText = `Distribuido: $${sumaDistribuida.toLocaleString()} (${porcentaje}%)`;
             document.getElementById('barra-progreso').style.width = `${porcentaje}%`;
         }
 
@@ -675,48 +1054,29 @@
             const desc = document.getElementById('mov-desc').value;
             const categoriaId = document.getElementById('mov-categoria').value;
 
-            if (!monto || monto <= 0 || !desc) {
-                alert('Por favor ingresa un monto válido y una descripción.');
-                return;
-            }
-
+            if (!monto || monto <= 0 || !desc) return alert('Datos inválidos.');
             const item = datosPresupuesto.find(i => i.id == categoriaId);
             if (!item) return;
 
             if (tipo === 'EGRESO') {
-                const pagActual = Number(item.monto_pagado) || 0;
-                await supabaseClient.from('presupuestos').update({
-                    monto_pagado: pagActual + monto
-                }).eq('id', item.id);
+                await supabaseClient.from('presupuestos').update({ monto_pagado: (Number(item.monto_pagado) || 0) + monto }).eq('id', item.id);
             } else {
-                const disActual = Number(item.monto_ejecutado) || 0;
-                await supabaseClient.from('presupuestos').update({
-                    monto_ejecutado: disActual + monto
-                }).eq('id', item.id);
+                await supabaseClient.from('presupuestos').update({ monto_ejecutado: (Number(item.monto_ejecutado) || 0) + monto }).eq('id', item.id);
             }
 
             const fechaStr = new Date().toLocaleString();
-
             if (tipo === 'INGRESO') {
-                let logIngresoExtra = [{ destino: `[${item.propietario.toUpperCase()}] ${item.concepto} (${desc})`, monto: monto }];
                 await supabaseClient.from('historial_distribuciones').insert([{
-                    fecha: fechaStr,
-                    fuente: `Ingreso Extra Personal`,
-                    monto_total: monto,
-                    detalles: JSON.stringify(logIngresoExtra)
+                    fecha: fechaStr, fuente: `Ingreso Extra`, monto_total: monto,
+                    detalles: JSON.stringify([{ destino: `[${item.propietario}] ${item.concepto} (${desc})`, monto: monto, item_id: item.id }])
                 }]);
             }
 
             await supabaseClient.from('movimientos_diarios').insert([{
-                propietario: item.propietario.toUpperCase(),
-                tipo: tipo,
-                concepto: `${item.concepto}: ${desc}`,
-                monto: monto,
-                categoria_id: Number(item.id),
-                fecha: fechaStr
+                propietario: item.propietario.toUpperCase(), tipo, concepto: `${item.concepto}: ${desc}`, monto, categoria_id: Number(item.id), fecha: fechaStr
             }]);
 
-            alert(`¡Movimiento registrado correctamente!\n(${desc}: $${monto.toLocaleString()})`);
+            alert('¡Movimiento guardado con éxito!');
             document.getElementById('mov-monto').value = '';
             document.getElementById('mov-desc').value = '';
             await cargarPresupuestos();
@@ -725,89 +1085,433 @@
         }
 
         async function anularMovimiento(movId, categoriaId, tipoMov, montoMov) {
-            if (!confirm('¿Estás seguro de anular este movimiento? Se revertirá el valor en el bolsillo correspondiente.')) return;
+            if (!confirm('¿Deseas anular este movimiento y revertir el valor automáticamente?')) return;
+            
+            const { data: movData, error: movError } = await supabaseClient
+                .from('movimientos_diarios')
+                .select('*')
+                .eq('id', movId)
+                .single();
 
-            const item = datosPresupuesto.find(i => i.id == categoriaId);
+            if (movError || !movData) {
+                alert('No se pudo encontrar el movimiento a anular.');
+                return;
+            }
+
+            const montoReal = Number(movData.monto || montoMov);
+            const tipoReal = String(movData.tipo || tipoMov).toUpperCase();
+            const catIdMov = movData.categoria_id || categoriaId;
+
+            let item = datosPresupuesto.find(i => String(i.id) === String(catIdMov));
+            if (!item && movData.concepto) {
+                item = datosPresupuesto.find(i => movData.concepto.toLowerCase().includes(i.concepto.toLowerCase()));
+            }
+
             if (item) {
-                if (tipoMov === 'EGRESO') {
-                    const nuevoPagado = Math.max(0, (Number(item.monto_pagado) || 0) - montoMov);
-                    await supabaseClient.from('presupuestos').update({ monto_pagado: nuevoPagado }).eq('id', item.id);
+                if (tipoReal === 'EGRESO') {
+                    // REVERTIR SALIDA / PAGADO (COLUMNA AMARILLA)
+                    const nuevoPagado = Math.max(0, (Number(item.monto_pagado) || 0) - montoReal);
+                    const { error: errUpd } = await supabaseClient
+                        .from('presupuestos')
+                        .update({ monto_pagado: nuevoPagado })
+                        .eq('id', item.id);
+                    if (errUpd) {
+                        alert('Error al descontar el valor pagado en Supabase: ' + errUpd.message);
+                        return;
+                    }
                 } else {
-                    const nuevoEjecutado = Math.max(0, (Number(item.monto_ejecutado) || 0) - montoMov);
-                    await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', item.id);
+                    // REVERTIR REUNIDO
+                    const nuevoEjecutado = Math.max(0, (Number(item.monto_ejecutado) || 0) - montoReal);
+                    const { error: errUpd } = await supabaseClient
+                        .from('presupuestos')
+                        .update({ monto_ejecutado: nuevoEjecutado })
+                        .eq('id', item.id);
+                    if (errUpd) {
+                        alert('Error al descontar el valor reunido en Supabase: ' + errUpd.message);
+                        return;
+                    }
+                }
+            } else {
+                const { data: itemsDb } = await supabaseClient.from('presupuestos').select('*');
+                let itemFallback = itemsDb?.find(i => {
+                    const campo = tipoReal === 'EGRESO' ? Number(i.monto_pagado) : Number(i.monto_ejecutado);
+                    return campo >= montoReal && (movData.propietario === 'COMUN' || i.propietario.toUpperCase() === movData.propietario);
+                });
+                if (itemFallback) {
+                    if (tipoReal === 'EGRESO') {
+                        const nuevoPagado = Math.max(0, (Number(itemFallback.monto_pagado) || 0) - montoReal);
+                        await supabaseClient.from('presupuestos').update({ monto_pagado: nuevoPagado }).eq('id', itemFallback.id);
+                    } else {
+                        const nuevoEjecutado = Math.max(0, (Number(itemFallback.monto_ejecutado) || 0) - montoReal);
+                        await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', itemFallback.id);
+                    }
                 }
             }
 
-            await supabaseClient.from('movimientos_diarios').delete().eq('id', movId);
+            if (tipoReal === 'INGRESO') {
+                const { data: comps } = await supabaseClient.from('historial_distribuciones').select('*');
+                const c = comps?.find(x => Number(x.monto_total) === montoReal && (String(x.fuente).includes('Ingreso Extra') || String(x.detalles).includes(movData.concepto)));
+                if (c) await supabaseClient.from('historial_distribuciones').delete().eq('id', c.id);
+            }
 
-            alert('¡Movimiento anulado y saldo revertido con éxito!');
+            await supabaseClient.from('movimientos_diarios').delete().eq('id', movId);
             await cargarPresupuestos();
             await cargarMovimientosDiariosSupabase();
             await cargarHistorialSupabase();
+            
+            alert('¡Movimiento revertido y saldo descontado con éxito!');
+        }
+
+        function resolverItemDesdeRenglon(det) {
+            if (det && det.item_id) {
+                const porId = datosPresupuesto.find(i => String(i.id) === String(det.item_id));
+                if (porId) return porId;
+            }
+            const dest = String((det && det.destino) || '');
+            const destLower = dest.toLowerCase();
+            const matchTag = dest.match(/\[([A-ZÁÉÍÓÚÑ]+)\]\s*([^(]+)/i);
+            if (matchTag) {
+                const rolTag = matchTag[1].toUpperCase();
+                const conceptoTag = matchTag[2].trim().toLowerCase();
+                const porTag = datosPresupuesto.find(i =>
+                    String(i.propietario || '').toUpperCase() === rolTag &&
+                    String(i.concepto || '').toLowerCase() === conceptoTag
+                );
+                if (porTag) return porTag;
+            }
+            return datosPresupuesto.find(i => destLower.includes(String(i.concepto || '').toLowerCase())) || null;
+        }
+
+        function abrirModalEditarComprobante(id) {
+            const reg = historialComprobantesCache.find(r => String(r.id) === String(id));
+            if (!reg) return;
+
+            let items = [];
+            try { items = JSON.parse(reg.detalles); } catch(e) { items = []; }
+            if (!Array.isArray(items) || items.length === 0) {
+                return alert('Este comprobante no tiene renglones editables.');
+            }
+
+            const normales = items.map((d, idx) => {
+                const itemResuelto = resolverItemDesdeRenglon(d);
+                return {
+                    idx,
+                    destino: d.destino || (itemResuelto ? `[${itemResuelto.propietario}] ${itemResuelto.concepto}` : 'Destino'),
+                    monto: Number(d.monto) || 0,
+                    item_id: d.item_id || (itemResuelto ? itemResuelto.id : null)
+                };
+            });
+
+            edicionComprobanteEstado = {
+                id: reg.id,
+                montoTotal: Number(reg.monto_total) || normales.reduce((s, r) => s + r.monto, 0),
+                fecha: reg.fecha,
+                fuente: reg.fuente,
+                originales: normales.map(r => ({ ...r })),
+                renglones: normales.map(r => ({ ...r }))
+            };
+
+            document.getElementById('edit-comp-id').value = reg.id;
+            document.getElementById('edit-comp-meta').innerText = `${reg.fuente} • Total oficial fijo: $${edicionComprobanteEstado.montoTotal.toLocaleString()} COP`;
+
+            const selectDestino = document.getElementById('edit-comp-nuevo-item');
+            selectDestino.innerHTML = '';
+            const grupos = { 'COMUN': '🏛️ Comunes', 'JULIAN': `👤 ${configGlobal.nombreU1}`, 'MADELEINE': `💎 ${configGlobal.nombreU2}` };
+            Object.keys(grupos).forEach(rolKey => {
+                if (usuarioActual !== 'JULIAN' && rolKey === 'JULIAN') return;
+                const itemsGrupo = datosPresupuesto.filter(i => String(i.propietario || '').toUpperCase() === rolKey);
+                if (itemsGrupo.length > 0) {
+                    const optgroup = document.createElement('optgroup');
+                    optgroup.label = grupos[rolKey];
+                    itemsGrupo.forEach(it => {
+                        const opt = document.createElement('option');
+                        opt.value = it.id;
+                        opt.textContent = `[${it.propietario.toUpperCase()}] ${it.concepto}`;
+                        optgroup.appendChild(opt);
+                    });
+                    selectDestino.appendChild(optgroup);
+                }
+            });
+            document.getElementById('edit-comp-nuevo-monto').value = '';
+
+            renderizarRenglonesEdicionComprobante();
+            document.getElementById('modal-editar-comprobante').classList.remove('hidden');
+            setTimeout(inicializarEfectoDestello, 50);
+        }
+
+        function cerrarModalComprobante() {
+            document.getElementById('modal-editar-comprobante').classList.add('hidden');
+            edicionComprobanteEstado = { id: null, montoTotal: 0, fecha: '', fuente: '', originales: [], renglones: [] };
+        }
+
+        function renderizarRenglonesEdicionComprobante() {
+            const cont = document.getElementById('edit-comp-renglones');
+            cont.innerHTML = '';
+
+            edicionComprobanteEstado.renglones.forEach((r, i) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2 bg-[var(--input-bg)] border border-[var(--card-border)] rounded-2xl p-2.5';
+                row.innerHTML = `
+                    <span class="text-xs font-semibold text-[var(--text-main)] truncate flex-1">${r.destino}</span>
+                    <input type="number" min="0" value="${r.monto}" oninput="actualizarMontoRenglonEdicion(${i}, this.value)" class="w-32 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl px-2.5 py-1.5 text-xs font-mono text-sky-400 font-bold text-right">
+                    <button type="button" onclick="quitarRenglonEdicion(${i})" class="text-[var(--text-muted)] hover:text-rose-400 px-2 py-1 text-xs cursor-pointer" title="Quitar renglón"><i class="fa-solid fa-xmark"></i></button>
+                `;
+                cont.appendChild(row);
+            });
+
+            actualizarIndicadorSumaComprobante();
+        }
+
+        function actualizarMontoRenglonEdicion(index, valor) {
+            if (!edicionComprobanteEstado.renglones[index]) return;
+            edicionComprobanteEstado.renglones[index].monto = Math.max(0, Number(valor) || 0);
+            actualizarIndicadorSumaComprobante();
+        }
+
+        function quitarRenglonEdicion(index) {
+            edicionComprobanteEstado.renglones.splice(index, 1);
+            renderizarRenglonesEdicionComprobante();
+        }
+
+        function agregarRenglonComprobante() {
+            const itemId = document.getElementById('edit-comp-nuevo-item').value;
+            const montoAdd = Math.max(0, Number(document.getElementById('edit-comp-nuevo-monto').value) || 0);
+            const itemObj = datosPresupuesto.find(i => String(i.id) === String(itemId));
+            if (!itemObj) return;
+            if (montoAdd <= 0) return alert('Ingresa un monto mayor a 0 para añadir o reasignar.');
+
+            const existente = edicionComprobanteEstado.renglones.find(r => String(r.item_id) === String(itemObj.id));
+            if (existente) {
+                existente.monto += montoAdd;
+            } else {
+                edicionComprobanteEstado.renglones.push({
+                    destino: `[${itemObj.propietario.toUpperCase()}] ${itemObj.concepto} (Ajuste)`,
+                    monto: montoAdd,
+                    item_id: itemObj.id
+                });
+            }
+
+            document.getElementById('edit-comp-nuevo-monto').value = '';
+            renderizarRenglonesEdicionComprobante();
+        }
+
+        function actualizarIndicadorSumaComprobante() {
+            const suma = edicionComprobanteEstado.renglones.reduce((acc, r) => acc + (Number(r.monto) || 0), 0);
+            const diff = suma - edicionComprobanteEstado.montoTotal;
+            document.getElementById('edit-comp-suma-actual').innerText = `$${suma.toLocaleString()}`;
+            const badge = document.getElementById('edit-comp-diferencia-badge');
+
+            if (diff === 0) {
+                badge.className = 'ml-2 text-[11px] font-bold text-emerald-400';
+                badge.innerText = '✓ Cuadra exacto (suma cero)';
+            } else if (diff > 0) {
+                badge.className = 'ml-2 text-[11px] font-bold text-rose-400';
+                badge.innerText = `Sobra $${diff.toLocaleString()} (resta ese monto)`;
+            } else {
+                badge.className = 'ml-2 text-[11px] font-bold text-amber-400';
+                badge.innerText = `Falta $${Math.abs(diff).toLocaleString()} por asignar`;
+            }
+        }
+
+        async function guardarEdicionComprobante() {
+            const renglonesLimpios = edicionComprobanteEstado.renglones
+                .map(r => ({ destino: r.destino, monto: Number(r.monto) || 0, item_id: r.item_id }))
+                .filter(r => r.monto > 0);
+
+            const sumaFinal = renglonesLimpios.reduce((acc, r) => acc + r.monto, 0);
+            if (sumaFinal !== edicionComprobanteEstado.montoTotal) {
+                const diff = sumaFinal - edicionComprobanteEstado.montoTotal;
+                return alert(
+                    diff > 0
+                        ? `La suma excede el total oficial por $${diff.toLocaleString()} COP. Ajusta los montos para que cuadre exacto.`
+                        : `Faltan $${Math.abs(diff).toLocaleString()} COP por asignar para completar el total oficial de $${edicionComprobanteEstado.montoTotal.toLocaleString()} COP.`
+                );
+            }
+
+            // Calcular delta neto por item_id entre originales y editados
+            const mapaOriginal = new Map();
+            for (const orig of edicionComprobanteEstado.originales) {
+                const itemObj = resolverItemDesdeRenglon(orig);
+                if (itemObj) {
+                    const key = String(itemObj.id);
+                    mapaOriginal.set(key, (mapaOriginal.get(key) || 0) + (Number(orig.monto) || 0));
+                }
+            }
+
+            const mapaNuevo = new Map();
+            for (const fin of renglonesLimpios) {
+                const itemObj = resolverItemDesdeRenglon(fin);
+                if (!itemObj) {
+                    return alert(`No se encontró en presupuestos el destino "${fin.destino}".`);
+                }
+                fin.item_id = itemObj.id;
+                const key = String(itemObj.id);
+                mapaNuevo.set(key, (mapaNuevo.get(key) || 0) + (Number(fin.monto) || 0));
+            }
+
+            const todasClaves = new Set([...mapaOriginal.keys(), ...mapaNuevo.keys()]);
+            for (const key of todasClaves) {
+                const antes = mapaOriginal.get(key) || 0;
+                const despues = mapaNuevo.get(key) || 0;
+                const delta = despues - antes;
+                if (delta === 0) continue;
+
+                const itemTarget = datosPresupuesto.find(i => String(i.id) === key);
+                if (itemTarget) {
+                    const nuevoEjecutado = Math.max(0, (Number(itemTarget.monto_ejecutado) || 0) + delta);
+                    const { error: errItem } = await supabaseClient
+                        .from('presupuestos')
+                        .update({ monto_ejecutado: nuevoEjecutado })
+                        .eq('id', itemTarget.id);
+                    if (errItem) {
+                        return alert('Error al actualizar presupuesto: ' + errItem.message);
+                    }
+                    itemTarget.monto_ejecutado = nuevoEjecutado;
+                }
+            }
+
+            const detallesJson = JSON.stringify(renglonesLimpios.map(r => ({
+                destino: r.destino,
+                monto: r.monto,
+                item_id: r.item_id
+            })));
+
+            const { error: errHist } = await supabaseClient
+                .from('historial_distribuciones')
+                .update({ detalles: detallesJson })
+                .eq('id', edicionComprobanteEstado.id);
+
+            if (errHist) {
+                return alert('Error al guardar el comprobante: ' + errHist.message);
+            }
+
+            // Sincronizar movimientos_diarios del mismo comprobante sin tocar otros registros
+            if (edicionComprobanteEstado.fecha) {
+                await supabaseClient
+                    .from('movimientos_diarios')
+                    .delete()
+                    .eq('fecha', edicionComprobanteEstado.fecha)
+                    .eq('tipo', 'INGRESO');
+
+                const nuevosMovs = renglonesLimpios.map(r => {
+                    const itemObj = datosPresupuesto.find(i => String(i.id) === String(r.item_id));
+                    return {
+                        propietario: itemObj ? String(itemObj.propietario || 'COMUN').toUpperCase() : 'COMUN',
+                        tipo: 'INGRESO',
+                        concepto: `Ajuste Distribución: ${itemObj ? itemObj.concepto : r.destino}`,
+                        monto: r.monto,
+                        categoria_id: Number(r.item_id) || null,
+                        fecha: edicionComprobanteEstado.fecha
+                    };
+                });
+
+                if (nuevosMovs.length > 0) {
+                    await supabaseClient.from('movimientos_diarios').insert(nuevosMovs);
+                }
+            }
+
+            cerrarModalComprobante();
+            await cargarPresupuestos();
+            await cargarMovimientosDiariosSupabase();
+            await cargarHistorialSupabase();
+            alert('¡Comprobante actualizado y saldos sincronizados con éxito!');
+        }
+
+        async function eliminarComprobanteIngreso(id) {
+            if (!confirm('¿Eliminar este comprobante y revertir los saldos que distribuyó?')) return;
+
+            const { data: reg } = await supabaseClient
+                .from('historial_distribuciones')
+                .select('*')
+                .eq('id', id)
+                .single();
+
+            if (reg) {
+                let items = [];
+                try { items = JSON.parse(reg.detalles); } catch(e) { items = []; }
+
+                // REVERTIR SALDOS REUNIDOS EN CADA ÍTEM AFECTADO POR ESTE COMPROBANTE
+                if (Array.isArray(items)) {
+                    for (const det of items) {
+                        const montoAporte = Number(det.monto) || 0;
+                        if (montoAporte <= 0) continue;
+
+                        const itemObjetivo = resolverItemDesdeRenglon(det);
+                        if (itemObjetivo) {
+                            const nuevoEjecutado = Math.max(0, (Number(itemObjetivo.monto_ejecutado) || 0) - montoAporte);
+                            await supabaseClient
+                                .from('presupuestos')
+                                .update({ monto_ejecutado: nuevoEjecutado })
+                                .eq('id', itemObjetivo.id);
+                            itemObjetivo.monto_ejecutado = nuevoEjecutado;
+                        }
+                    }
+                }
+
+                // ELIMINAR TAMBIÉN LOS MOVIMIENTOS DIARIOS ASOCIADOS A ESTA MISMA DISTRIBUCIÓN
+                if (reg.fecha) {
+                    const { data: movsRel } = await supabaseClient
+                        .from('movimientos_diarios')
+                        .select('*')
+                        .eq('fecha', reg.fecha)
+                        .eq('tipo', 'INGRESO');
+
+                    if (movsRel && movsRel.length > 0) {
+                        for (const m of movsRel) {
+                            await supabaseClient.from('movimientos_diarios').delete().eq('id', m.id);
+                        }
+                    }
+                }
+            }
+
+            await supabaseClient.from('historial_distribuciones').delete().eq('id', id);
+            await cargarPresupuestos();
+            await cargarMovimientosDiariosSupabase();
+            await cargarHistorialSupabase();
+            alert('¡Comprobante eliminado y valores revertidos con éxito!');
         }
 
         async function cargarMovimientosDiariosSupabase() {
             if (!supabaseClient) return;
-            const { data, error } = await supabaseClient
-                .from('movimientos_diarios')
-                .select('*')
-                .order('id', { ascending: false });
-
+            const { data } = await supabaseClient.from('movimientos_diarios').select('*').order('id', { ascending: false });
             const contenedor = document.getElementById('contenedor-historial-egresos');
-            if (error || !data) {
-                contenedor.innerHTML = `<p class="text-xs text-slate-500 italic text-center py-4">Error al cargar historial de movimientos.</p>`;
-                return;
-            }
+            if (!data) return;
 
             let filtrados = [];
             const rolVista = tabActual === 'ACCIONES' ? 'COMUN' : tabActual;
 
             if (usuarioActual === 'JULIAN') {
-                if (rolVista === 'JULIAN') {
-                    filtrados = data.filter(mov => mov.propietario.toUpperCase() === 'JULIAN');
-                } else if (rolVista === 'MADELEINE') {
-                    filtrados = data.filter(mov => mov.propietario.toUpperCase() === 'MADELEINE');
-                } else {
-                    filtrados = data.filter(mov => mov.propietario.toUpperCase() === 'COMUN');
-                }
+                if (rolVista === 'COMUN') filtrados = data.filter(m => m.propietario === 'COMUN');
+                else if (rolVista === 'JULIAN') filtrados = data.filter(m => m.propietario === 'JULIAN' || m.propietario === 'COMUN');
+                else if (rolVista === 'MADELEINE') filtrados = data.filter(m => m.propietario === 'MADELEINE' || m.propietario === 'COMUN');
             } else {
-                if (rolVista === 'MADELEINE') {
-                    filtrados = data.filter(mov => mov.propietario.toUpperCase() === 'MADELEINE');
-                } else {
-                    filtrados = data.filter(mov => mov.propietario.toUpperCase() === 'COMUN');
-                }
+                if (rolVista === 'COMUN') filtrados = data.filter(m => m.propietario === 'COMUN');
+                else filtrados = data.filter(m => m.propietario === 'MADELEINE' || m.propietario === 'COMUN');
             }
 
             if (filtrados.length === 0) {
-                contenedor.innerHTML = `<p class="text-xs text-slate-500 italic text-center py-4">No hay movimientos registrados aún en esta pestaña.</p>`;
+                contenedor.innerHTML = `<p class="text-xs text-[var(--text-muted)] italic text-center py-4">Sin movimientos.</p>`;
                 return;
             }
 
             contenedor.innerHTML = filtrados.map(mov => {
                 const esEgreso = mov.tipo === 'EGRESO';
                 const signo = esEgreso ? '-' : '+';
-                const colorClase = esEgreso ? 'text-amber-400 font-bold' : 'text-sky-400 font-bold';
-                const badgeTipo = esEgreso 
-                    ? '<span class="bg-amber-500/10 text-amber-400 text-[10px] px-2 py-0.5 rounded border border-amber-500/20 font-bold mr-2">Salida</span>' 
-                    : '<span class="bg-sky-500/10 text-sky-400 text-[10px] px-2 py-0.5 rounded border border-sky-500/20 font-bold mr-2">Abono</span>';
-
+                const colorClase = esEgreso ? 'text-amber-400' : 'text-sky-400';
                 return `
-                    <div class="flex justify-between items-center bg-slate-950 border border-slate-800/80 rounded-xl p-3 text-xs shadow-sm hover:border-slate-700 transition-all">
+                    <div class="fintech-card flex justify-between items-center bg-[var(--input-bg)] border border-[var(--card-border)] rounded-2xl p-3 text-xs shadow-sm">
                         <div>
-                            <span class="text-white font-semibold block flex items-center">${badgeTipo} ${mov.concepto}</span>
-                            <span class="text-[10px] text-slate-500">${mov.fecha}</span>
+                            <span class="text-[var(--text-main)] font-semibold block">[${mov.propietario}] ${mov.concepto}</span>
+                            <span class="text-[10px] text-[var(--text-muted)]">${mov.fecha}</span>
                         </div>
                         <div class="flex items-center gap-3">
-                            <span class="font-mono ${colorClase}">
-                                ${signo}$${Number(mov.monto).toLocaleString()} COP
-                            </span>
-                            <button onclick="anularMovimiento('${mov.id}', '${mov.categoria_id}', '${mov.tipo}', ${mov.monto})" class="text-slate-500 hover:text-rose-400 p-1 cursor-pointer transition-colors" title="Anular Movimiento">
-                                <i class="fa-solid fa-rotate-left"></i>
-                            </button>
+                            <span class="font-mono ${colorClase} font-bold">${signo}$${Number(mov.monto).toLocaleString()}</span>
+                            <button onclick="anularMovimiento('${mov.id}', '${mov.categoria_id}', '${mov.tipo}', ${mov.monto})" class="text-[var(--text-muted)] hover:text-rose-400 cursor-pointer transition-transform hover:scale-110" title="Anular y Revertir"><i class="fa-solid fa-rotate-left"></i></button>
                         </div>
                     </div>
                 `;
             }).join('');
+            setTimeout(inicializarEfectoDestello, 80);
         }
 
         function abrirModalCrear() {
@@ -815,10 +1519,12 @@
             document.getElementById('modal-concepto').value = '';
             document.getElementById('modal-monto').value = '';
             document.getElementById('modal-ejecutado').value = '0';
+            document.getElementById('modal-porcentaje-fijo').value = '0';
+            document.getElementById('slider-val-label').innerText = '0%';
             document.getElementById('modal-dia').value = '1';
-            document.getElementById('modal-prioridad').value = '1';
-            document.getElementById('modal-titulo').innerText = `Nuevo Ítem en ${tabActual}`;
+            document.getElementById('modal-titulo').innerText = `Nuevo Ítem`;
             document.getElementById('modal-item').classList.remove('hidden');
+            setTimeout(inicializarEfectoDestello, 50);
         }
 
         function abrirModalEditar(id) {
@@ -828,15 +1534,17 @@
             document.getElementById('modal-concepto').value = item.concepto;
             document.getElementById('modal-monto').value = item.monto_estimado;
             document.getElementById('modal-ejecutado').value = item.monto_ejecutado || 0;
+            const pct = item.porcentaje_fijo || item.porcentaje || 0;
+            document.getElementById('modal-porcentaje-fijo').value = pct;
+            document.getElementById('slider-val-label').innerText = pct + '%';
             document.getElementById('modal-dia').value = item.dia_limite;
             document.getElementById('modal-prioridad').value = item.prioridad;
             document.getElementById('modal-titulo').innerText = `Editar Ítem`;
             document.getElementById('modal-item').classList.remove('hidden');
+            setTimeout(inicializarEfectoDestello, 50);
         }
 
-        function cerrarModal() {
-            document.getElementById('modal-item').classList.add('hidden');
-        }
+        function cerrarModal() { document.getElementById('modal-item').classList.add('hidden'); }
 
         async function guardarItemModal() {
             const id = document.getElementById('modal-id').value;
@@ -846,261 +1554,378 @@
             const dia = Number(document.getElementById('modal-dia').value);
             const prioridad = Number(document.getElementById('modal-prioridad').value);
 
-            if (!concepto || isNaN(monto)) {
-                alert('Completa los campos obligatorios.');
-                return;
-            }
+            if (!concepto || isNaN(monto)) return alert('Completa los campos.');
+
+            const payload = {
+                concepto: concepto,
+                monto_estimado: monto,
+                monto_ejecutado: ejecutado,
+                dia_limite: dia,
+                prioridad: prioridad
+            };
 
             if (id) {
-                await supabaseClient.from('presupuestos').update({
-                    concepto, monto_estimado: monto, monto_ejecutado: ejecutado, dia_limite: dia, prioridad
-                }).eq('id', id);
+                const { error } = await supabaseClient.from('presupuestos').update(payload).eq('id', id);
+                if (error) { alert('Error al actualizar: ' + error.message); return; }
             } else {
-                const rolDestino = tabActual === 'ACCIONES' ? 'COMUN' : tabActual;
-                await supabaseClient.from('presupuestos').insert([{
-                    propietario: rolDestino.toUpperCase(), concepto, monto_estimado: monto, monto_ejecutado: ejecutado, monto_pagado: 0, tipo_fecha: 'FIXED', dia_limite: dia, prioridad
-                }]);
+                payload.propietario = tabActual;
+                payload.monto_pagado = 0;
+                payload.tipo_fecha = 'FIXED';
+                const { error } = await supabaseClient.from('presupuestos').insert([payload]);
+                if (error) { alert('Error al crear ítem: ' + error.message); return; }
             }
-
             cerrarModal();
             await cargarPresupuestos();
-            await cargarHistorialSupabase();
         }
 
         async function eliminarItem(id) {
-            if (!confirm('¿Estás seguro de eliminar este ítem?')) return;
+            if (!confirm('¿Eliminar ítem?')) return;
             await supabaseClient.from('presupuestos').delete().eq('id', id);
             await cargarPresupuestos();
         }
 
-        function ordenarPorCronologiaYPrioridad(a, b) {
-            const diaA = Number(a.dia_limite) || 1;
-            const diaB = Number(b.dia_limite) || 1;
-            if (diaA !== diaB) return diaA - diaB;
-            return (Number(a.prioridad) || 1) - (Number(b.prioridad) || 1);
-        }
-
-        // MOTOR TRILATERAL DE INGRESOS BTK / SOS
         async function registrarMonetizacionInteligente() {
-            const montoTotalIngreso = Number(document.getElementById('input-monto').value);
+            const montoTotal = Number(document.getElementById('input-monto').value);
             const fuente = document.getElementById('input-fuente').value;
+            if (!montoTotal || montoTotal <= 0) return alert('Monto inválido.');
 
-            if (!montoTotalIngreso || montoTotalIngreso <= 0) {
-                alert('Por favor ingresa un monto válido.');
-                return;
-            }
+            await supabaseClient.from('monetizaciones').insert([{ fuente, monto_total: montoTotal }]);
 
-            await supabaseClient.from('monetizaciones').insert([{ fuente: fuente, monto_total: montoTotalIngreso }]);
-
-            let dineroRestante = montoTotalIngreso;
+            let dineroRestante = montoTotal;
             let logDistribucion = [];
+            const fechaStr = new Date().toLocaleString();
 
-            let fondoReserva5Porciento = Math.round(dineroRestante * 0.05);
-            let itemExtraHormiga = datosPresupuesto.find(i => i.propietario.toUpperCase() === 'COMUN' && i.concepto.toLowerCase().includes('extra'));
+            let itemsConPorcentaje = datosPresupuesto.filter(i => (Number(i.porcentaje_fijo || i.porcentaje) || 0) > 0);
             
-            if (itemExtraHormiga) {
-                const estimadoExtra = Number(itemExtraHormiga.monto_estimado) || 500000;
-                const actualExtra = Number(itemExtraHormiga.monto_ejecutado) || 0;
-                const espacioExtra = Math.max(0, estimadoExtra - actualExtra);
+            for (let item of itemsConPorcentaje) {
+                if (dineroRestante <= 0) break;
+                let pctItem = Number(item.porcentaje_fijo || item.porcentaje);
+                let aporte = Math.round(montoTotal * (pctItem / 100));
+                if (aporte > dineroRestante) aporte = dineroRestante;
 
-                const aporteExtra = Math.min(fondoReserva5Porciento, espacioExtra);
-                if (aporteExtra > 0) {
-                    dineroRestante -= aporteExtra;
-                    await supabaseClient.from('presupuestos').update({ monto_ejecutado: actualExtra + aporteExtra }).eq('id', itemExtraHormiga.id);
-                    logDistribucion.push({ destino: `[COMÚN] ${itemExtraHormiga.concepto} (5%)`, monto: aporteExtra });
-                }
+                dineroRestante -= aporte;
+                let nuevoEjecutado = (Number(item.monto_ejecutado) || 0) + aporte;
+
+                await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', item.id);
+                
+                await supabaseClient.from('movimientos_diarios').insert([{
+                    propietario: item.propietario.toUpperCase(), tipo: 'INGRESO', concepto: `Fijo ${pctItem}%: ${item.concepto}`, monto: aporte, categoria_id: Number(item.id), fecha: fechaStr
+                }]);
+
+                logDistribucion.push({ destino: `[${item.propietario}] ${item.concepto} (${pctItem}%)`, monto: aporte, item_id: item.id });
             }
 
-            let topeComunPermitido = dineroRestante * 0.50;
-            let gastadoEnComun = 0;
-
-            let comunes = datosPresupuesto.filter(i => i.propietario.toUpperCase() === 'COMUN' && !i.concepto.toLowerCase().includes('extra')).sort(ordenarPorCronologiaYPrioridad);
+            let itemsLibres = datosPresupuesto.filter(i => (Number(i.porcentaje_fijo || i.porcentaje) || 0) === 0);
             
-            for (let item of comunes) {
-                if (dineroRestante <= 0 || gastadoEnComun >= topeComunPermitido) break;
-                const estimado = Number(item.monto_estimado) || 0;
-                const ejecutado = Number(item.monto_ejecutado) || 0;
-                const faltante = Math.max(0, estimado - ejecutado);
+            if (dineroRestante > 0 && itemsLibres.length > 0) {
+                itemsLibres.sort((a, b) => (Number(a.prioridad || 1) - Number(b.prioridad || 1)) || (Number(a.dia_limite || 1) - Number(b.dia_limite || 1)));
 
-                if (faltante > 0) {
-                    let espacioDisponible = topeComunPermitido - gastadoEnComun;
-                    const aporte = Math.min(dineroRestante, faltante, espacioDisponible);
-                    if (aporte <= 0) break;
+                for (let i = 0; i < itemsLibres.length; i++) {
+                    let item = itemsLibres[i];
+                    if (dineroRestante <= 0) break;
 
-                    const nuevoEjecutado = ejecutado + aporte;
+                    let estimado = Number(item.monto_estimado) || 0;
+                    let ejecutado = Number(item.monto_ejecutado) || 0;
+                    let pendienteMeta = Math.max(0, estimado - ejecutado);
+
+                    let aporte = 0;
+                    if (i === itemsLibres.length - 1) {
+                        aporte = dineroRestante;
+                    } else {
+                        aporte = pendienteMeta > 0 ? Math.min(dineroRestante, pendienteMeta) : Math.min(dineroRestante, Math.round(dineroRestante / (itemsLibres.length - i)));
+                    }
+
+                    if (aporte <= 0) continue;
                     dineroRestante -= aporte;
-                    gastadoEnComun += aporte;
+                    let nuevoEjecutado = ejecutado + aporte;
 
                     await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', item.id);
-                    logDistribucion.push({ destino: `[COMÚN] ${item.concepto}`, monto: aporte });
+
+                    await supabaseClient.from('movimientos_diarios').insert([{
+                        propietario: item.propietario.toUpperCase(), tipo: 'INGRESO', concepto: `Distribución Inteligente: ${item.concepto}`, monto: aporte, categoria_id: Number(item.id), fecha: fechaStr
+                    }]);
+
+                    logDistribucion.push({ destino: `[${item.propietario}] ${item.concepto} (Inteligente)`, monto: aporte, item_id: item.id });
                 }
             }
 
-            let bolsaJulian = dineroRestante / 2;
-            let bolsaMadeleine = dineroRestante / 2;
-
-            let itemsJulian = datosPresupuesto.filter(i => i.propietario.toUpperCase() === 'JULIAN').sort(ordenarPorCronologiaYPrioridad);
-            for (let item of itemsJulian) {
-                if (bolsaJulian <= 0) break;
-                const faltante = Math.max(0, Number(item.monto_estimado) - Number(item.monto_ejecutado));
-                if (faltante > 0) {
-                    const aporte = Math.min(bolsaJulian, faltante);
-                    bolsaJulian -= aporte;
-                    await supabaseClient.from('presupuestos').update({ monto_ejecutado: Number(item.monto_ejecutado) + aporte }).eq('id', item.id);
-                    logDistribucion.push({ destino: `[JULIÁN] ${item.concepto}`, monto: aporte });
-                }
-            }
-
-            let itemsMadeleine = datosPresupuesto.filter(i => i.propietario.toUpperCase() === 'MADELEINE').sort(ordenarPorCronologiaYPrioridad);
-            for (let item of itemsMadeleine) {
-                if (bolsaMadeleine <= 0) break;
-                const faltante = Math.max(0, Number(item.monto_estimado) - Number(item.monto_ejecutado));
-                if (faltante > 0) {
-                    const aporte = Math.min(bolsaMadeleine, faltante);
-                    bolsaMadeleine -= aporte;
-                    await supabaseClient.from('presupuestos').update({ monto_ejecutado: Number(item.monto_ejecutado) + aporte }).eq('id', item.id);
-                    logDistribucion.push({ destino: `[MADELEINE] ${item.concepto}`, monto: aporte });
-                }
-            }
-
-            if (bolsaJulian > 0) {
-                let extraJ = datosPresupuesto.find(i => i.propietario.toUpperCase() === 'JULIAN' && (i.concepto.toLowerCase().includes('extra') || i.concepto.toLowerCase().includes('gastos')));
-                if (extraJ) {
-                    await supabaseClient.from('presupuestos').update({ monto_ejecutado: Number(extraJ.monto_ejecutado) + bolsaJulian }).eq('id', extraJ.id);
-                }
-                logDistribucion.push({ destino: `[JULIÁN] Bolsillo Libre / Extra`, monto: bolsaJulian });
-            }
-            if (bolsaMadeleine > 0) {
-                let extraM = datosPresupuesto.find(i => i.propietario.toUpperCase() === 'MADELEINE' && (i.concepto.toLowerCase().includes('extra') || i.concepto.toLowerCase().includes('gastos')));
-                if (extraM) {
-                    await supabaseClient.from('presupuestos').update({ monto_ejecutado: Number(extraM.monto_ejecutado) + bolsaMadeleine }).eq('id', extraM.id);
-                }
-                logDistribucion.push({ destino: `[MADELEINE] Bolsillo Libre / Extra`, monto: bolsaMadeleine });
-            }
-
-            const fechaHoraStr = new Date().toLocaleString();
             await supabaseClient.from('historial_distribuciones').insert([{
-                fecha: fechaHoraStr,
-                fuente: fuente,
-                monto_total: montoTotalIngreso,
-                detalles: JSON.stringify(logDistribucion)
+                fecha: fechaStr, fuente, monto_total: montoTotal, detalles: JSON.stringify(logDistribucion)
             }]);
 
-            alert(`¡Distribución Exitosa!\nSe ha generado el comprobante de ingreso en la Guía de Manejo de Dinero.`);
+            alert('¡Monetización distribuida inteligentemente con éxito!');
             document.getElementById('input-monto').value = '';
+            
             await cargarPresupuestos();
+            await cargarMovimientosDiariosSupabase();
             await cargarHistorialSupabase();
             cambiarTab('COMUN');
         }
 
-        // GUÍA DE MANEJO DE DINERO CON FILTRADO ROBUSTO Y PRIVACIDAD CORREGIDA
+        // DISTRIBUCIÓN INTELIGENTE INDIVIDUAL (EXCLUSIVA PARA JULIÁN O MADELEINE SIN MEZCLAR)
+        async function registrarMonetizacionIndividual() {
+            const rolDestino = String(document.getElementById('ind-propietario').value || '').toUpperCase();
+            const montoTotal = Number(document.getElementById('ind-monto').value);
+            const fuenteInput = String(document.getElementById('ind-fuente').value || '').trim();
+
+            if (!rolDestino || (usuarioActual !== 'JULIAN' && rolDestino === 'JULIAN')) {
+                return alert('No tienes permisos para distribuir en este perfil.');
+            }
+            if (!montoTotal || montoTotal <= 0) return alert('Ingresa un monto válido.');
+
+            const itemsPersona = datosPresupuesto.filter(i => String(i.propietario || '').toUpperCase() === rolDestino);
+            if (itemsPersona.length === 0) {
+                return alert('Esta persona aún no tiene ítems de presupuesto configurados.');
+            }
+
+            const nombrePersona = rolDestino === 'JULIAN' ? configGlobal.nombreU1 : configGlobal.nombreU2;
+            const etiquetaFuente = fuenteInput
+                ? `Ingreso Extra Inteligente (${nombrePersona}): ${fuenteInput}`
+                : `Ingreso Extra Inteligente (${nombrePersona})`;
+
+            let dineroRestante = montoTotal;
+            let logDistribucion = [];
+            const fechaStr = new Date().toLocaleString();
+
+            // 1. Porcentajes fijos exclusivamente de esta persona
+            const itemsConPorcentaje = itemsPersona.filter(i => (Number(i.porcentaje_fijo || i.porcentaje) || 0) > 0);
+            for (const item of itemsConPorcentaje) {
+                if (dineroRestante <= 0) break;
+                const pctItem = Number(item.porcentaje_fijo || item.porcentaje);
+                let aporte = Math.round(montoTotal * (pctItem / 100));
+                if (aporte > dineroRestante) aporte = dineroRestante;
+                if (aporte <= 0) continue;
+
+                dineroRestante -= aporte;
+                const nuevoEjecutado = (Number(item.monto_ejecutado) || 0) + aporte;
+
+                await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', item.id);
+
+                await supabaseClient.from('movimientos_diarios').insert([{
+                    propietario: rolDestino,
+                    tipo: 'INGRESO',
+                    concepto: `Fijo ${pctItem}% (${nombrePersona}): ${item.concepto}`,
+                    monto: aporte,
+                    categoria_id: Number(item.id),
+                    fecha: fechaStr
+                }]);
+
+                logDistribucion.push({
+                    destino: `[${rolDestino}] ${item.concepto} (${pctItem}%)`,
+                    monto: aporte,
+                    item_id: item.id
+                });
+            }
+
+            // 2. Resto por prioridad y fecha límite exclusivamente en ítems de esta persona
+            const itemsLibres = itemsPersona.filter(i => (Number(i.porcentaje_fijo || i.porcentaje) || 0) === 0);
+            if (dineroRestante > 0 && itemsLibres.length > 0) {
+                itemsLibres.sort((a, b) => (Number(a.prioridad || 1) - Number(b.prioridad || 1)) || (Number(a.dia_limite || 1) - Number(b.dia_limite || 1)));
+
+                for (let i = 0; i < itemsLibres.length; i++) {
+                    const item = itemsLibres[i];
+                    if (dineroRestante <= 0) break;
+
+                    const estimado = Number(item.monto_estimado) || 0;
+                    const ejecutado = Number(item.monto_ejecutado) || 0;
+                    const pendienteMeta = Math.max(0, estimado - ejecutado);
+
+                    let aporte = 0;
+                    if (i === itemsLibres.length - 1) {
+                        aporte = dineroRestante;
+                    } else {
+                        aporte = pendienteMeta > 0
+                            ? Math.min(dineroRestante, pendienteMeta)
+                            : Math.min(dineroRestante, Math.round(dineroRestante / (itemsLibres.length - i)));
+                    }
+
+                    if (aporte <= 0) continue;
+                    dineroRestante -= aporte;
+                    const nuevoEjecutado = ejecutado + aporte;
+
+                    await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', item.id);
+
+                    await supabaseClient.from('movimientos_diarios').insert([{
+                        propietario: rolDestino,
+                        tipo: 'INGRESO',
+                        concepto: `Distribución Individual: ${item.concepto}`,
+                        monto: aporte,
+                        categoria_id: Number(item.id),
+                        fecha: fechaStr
+                    }]);
+
+                    logDistribucion.push({
+                        destino: `[${rolDestino}] ${item.concepto} (Inteligente)`,
+                        monto: aporte,
+                        item_id: item.id
+                    });
+                }
+            }
+
+            // 3. Si solo existían ítems con % fijo y sobró dinero, asignarlo al primer ítem de la persona para no perder saldo
+            if (dineroRestante > 0 && itemsPersona.length > 0) {
+                const itemFallback = itemsPersona[0];
+                const nuevoEjecutado = (Number(itemFallback.monto_ejecutado) || 0) + dineroRestante;
+                await supabaseClient.from('presupuestos').update({ monto_ejecutado: nuevoEjecutado }).eq('id', itemFallback.id);
+                await supabaseClient.from('movimientos_diarios').insert([{
+                    propietario: rolDestino,
+                    tipo: 'INGRESO',
+                    concepto: `Excedente Individual: ${itemFallback.concepto}`,
+                    monto: dineroRestante,
+                    categoria_id: Number(itemFallback.id),
+                    fecha: fechaStr
+                }]);
+                logDistribucion.push({
+                    destino: `[${rolDestino}] ${itemFallback.concepto} (Excedente)`,
+                    monto: dineroRestante,
+                    item_id: itemFallback.id
+                });
+                dineroRestante = 0;
+            }
+
+            await supabaseClient.from('historial_distribuciones').insert([{
+                fecha: fechaStr,
+                fuente: etiquetaFuente,
+                monto_total: montoTotal,
+                detalles: JSON.stringify(logDistribucion)
+            }]);
+
+            alert(`¡Ingreso distribuido inteligentemente para ${nombrePersona}!`);
+            document.getElementById('ind-monto').value = '';
+            document.getElementById('ind-fuente').value = '';
+
+            await cargarPresupuestos();
+            await cargarMovimientosDiariosSupabase();
+            await cargarHistorialSupabase();
+            cambiarTab(rolDestino);
+        }
+
         async function cargarHistorialSupabase() {
             if (!supabaseClient) return;
-            const { data, error } = await supabaseClient
-                .from('historial_distribuciones')
-                .select('*')
-                .order('id', { ascending: false });
+            const { data } = await supabaseClient.from('historial_distribuciones').select('*').order('id', { ascending: false });
+            historialComprobantesCache = data || [];
+            const contenedorComun = document.getElementById('contenedor-historial-distribucion');
+            const contenedorIndividual = document.getElementById('contenedor-ingresos-individuales');
 
-            const contenedor = document.getElementById('contenedor-historial-distribucion');
-            if (error || !data || data.length === 0) {
-                contenedor.innerHTML = `<p class="text-xs text-slate-500 italic text-center py-4">No hay comprobantes de ingreso registrados aún.</p>`;
+            if (!data || data.length === 0) {
+                contenedorComun.innerHTML = `<p class="text-xs text-[var(--text-muted)] italic text-center py-4">No hay comprobantes de ingresos comunes.</p>`;
+                contenedorIndividual.innerHTML = `<p class="text-xs text-[var(--text-muted)] italic text-center py-4">No hay ingresos individuales.</p>`;
                 return;
             }
 
             const soloIngresos = data.filter(reg => {
                 const fuenteStr = String(reg.fuente || '').toUpperCase();
-                const montoTotalNum = Number(reg.monto_total);
-                return montoTotalNum > 0 && !fuenteStr.includes('EGRESO') && !fuenteStr.includes('PAGO REAL');
+                const detallesStr = String(reg.detalles || '').toUpperCase();
+                return Number(reg.monto_total) > 0 && 
+                       !fuenteStr.includes('EGRESO') && 
+                       !fuenteStr.includes('PAGO') && 
+                       !detallesStr.includes('PAGO REAL') && 
+                       !detallesStr.includes('EGRESO');
             });
 
-            let filtradosPorPrivacidad = [];
-            const rolVista = tabActual === 'ACCIONES' ? 'COMUN' : tabActual;
+            const listaComunes = soloIngresos.filter(r => !String(r.fuente).includes('Ingreso Extra'));
+            const listaIndividuales = soloIngresos.filter(r => String(r.fuente).includes('Ingreso Extra'));
 
-            if (usuarioActual === 'JULIAN') {
-                if (rolVista === 'JULIAN') {
-                    filtradosPorPrivacidad = soloIngresos.filter(reg => {
-                        const fuenteS = String(reg.fuente || '').toUpperCase();
-                        const det = String(reg.detalles || '').toUpperCase();
-                        return fuenteS.includes('BTK') || fuenteS.includes('SOS') || fuenteS.includes('RETIRO') || det.includes('JULIAN');
-                    });
-                } else if (rolVista === 'MADELEINE') {
-                    filtradosPorPrivacidad = soloIngresos.filter(reg => {
-                        const fuenteS = String(reg.fuente || '').toUpperCase();
-                        const det = String(reg.detalles || '').toUpperCase();
-                        return fuenteS.includes('BTK') || fuenteS.includes('SOS') || fuenteS.includes('RETIRO') || det.includes('MADELEINE');
-                    });
-                } else {
-                    // Gastos Comunes / Registrar Acciones: Muestra monetizaciones y retiros generales
-                    filtradosPorPrivacidad = soloIngresos.filter(reg => {
-                        const fuenteS = String(reg.fuente || '').toUpperCase();
-                        return fuenteS.includes('BTK') || fuenteS.includes('SOS') || fuenteS.includes('RETIRO') || fuenteS.includes('INGRESO');
-                    });
-                }
+            if (listaComunes.length === 0) {
+                contenedorComun.innerHTML = `<p class="text-xs text-[var(--text-muted)] italic text-center py-4">Sin comprobantes comunes.</p>`;
             } else {
-                // Madeleine (Privacidad estricta: Cero rastro de Julián)
-                if (rolVista === 'MADELEINE') {
-                    filtradosPorPrivacidad = soloIngresos.filter(reg => {
-                        const fuenteS = String(reg.fuente || '').toUpperCase();
-                        const det = String(reg.detalles || '').toUpperCase();
-                        const tieneJulian = det.includes('JULIAN') || fuenteS.includes('JULIAN');
-                        return !tieneJulian;
-                    });
-                } else {
-                    // Gastos Comunes para Madeleine
-                    filtradosPorPrivacidad = soloIngresos.filter(reg => {
-                        const fuenteS = String(reg.fuente || '').toUpperCase();
-                        const det = String(reg.detalles || '').toUpperCase();
-                        const tieneJulian = det.includes('JULIAN') || fuenteS.includes('JULIAN');
-                        return (fuenteS.includes('BTK') || fuenteS.includes('SOS') || fuenteS.includes('RETIRO')) && !tieneJulian;
-                    });
-                }
-            }
+                contenedorComun.innerHTML = listaComunes.map(reg => {
+                    let items = [];
+                    try { items = JSON.parse(reg.detalles); } catch(e) { items = [{ destino: reg.detalles, monto: reg.monto_total }]; }
 
-            if (filtradosPorPrivacidad.length === 0) {
-                contenedor.innerHTML = `<p class="text-xs text-slate-500 italic text-center py-4">No hay comprobantes de ingreso para esta vista.</p>`;
-                return;
-            }
+                    if (usuarioActual === 'MADELEINE') {
+                        items = items.filter(i => {
+                            const d = String(i.destino || '').toUpperCase();
+                            return (d.includes('COMÚN') || d.includes('COMUN') || d.includes(configGlobal.nombreU2.toUpperCase())) && !d.includes(configGlobal.nombreU1.toUpperCase());
+                        });
+                    }
 
-            contenedor.innerHTML = filtradosPorPrivacidad.map(reg => {
-                let itemsDetalle = [];
-                try {
-                    itemsDetalle = JSON.parse(reg.detalles);
-                } catch(e) {
-                    itemsDetalle = [{ destino: reg.detalles, monto: reg.monto_total }];
-                }
+                    if (items.length === 0) return '';
 
-                // Ocultar líneas internas de Julián si la vista activa es Madeleine
-                if (usuarioActual === 'MADELEINE') {
-                    itemsDetalle = itemsDetalle.filter(i => !String(i.destino || '').toUpperCase().includes('JULIÁN'));
-                }
+                    let htmlDetalles = items.map(i => `
+                        <div class="flex justify-between items-center text-xs py-1 border-b border-[var(--card-border)]">
+                            <span class="text-[var(--text-muted)]">${i.destino}</span>
+                            <span class="font-mono text-sky-400 font-semibold">+$${Number(i.monto).toLocaleString()}</span>
+                        </div>
+                    `).join('');
 
-                let htmlDetalles = itemsDetalle.map(i => {
-                    const montoNum = Number(i.monto);
                     return `
-                        <div class="flex justify-between items-center text-xs py-1 border-b border-slate-800/40">
-                            <span class="text-slate-300 font-medium">${i.destino}</span>
-                            <span class="font-mono text-sky-400 font-semibold">+$${montoNum.toLocaleString()} COP</span>
+                        <div class="fintech-card rounded-2xl p-4 space-y-2">
+                            <div class="flex justify-between items-center border-b border-[var(--card-border)] pb-2">
+                                <div>
+                                    <span class="text-xs text-[var(--text-main)] font-bold uppercase">Ingreso Oficial: $${Number(reg.monto_total).toLocaleString()}</span>
+                                    <span class="text-[10px] text-[var(--text-muted)] block">${reg.fuente} - ${reg.fecha}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] bg-sky-500/10 text-sky-400 px-2 py-0.5 rounded font-bold">Oficial</span>
+                                    <button onclick="abrirModalEditarComprobante('${reg.id}')" class="text-[var(--text-muted)] hover:text-sky-400 p-1 text-xs cursor-pointer transition-transform hover:scale-110" title="Editar Distribución"><i class="fa-solid fa-pen"></i></button>
+                                    <button onclick="eliminarComprobanteIngreso('${reg.id}')" class="text-[var(--text-muted)] hover:text-rose-400 p-1 text-xs cursor-pointer transition-transform hover:scale-110" title="Borrar Tarjeta y Revertir"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <div class="space-y-1">${htmlDetalles}</div>
                         </div>
                     `;
                 }).join('');
+            }
 
-                return `
-                    <div class="fintech-card scroll-reveal-fx rounded-xl p-4 space-y-2">
-                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                            <div>
-                                <span class="text-xs text-white font-bold uppercase tracking-wider flex items-center gap-1.5">
-                                    <i class="fa-solid fa-file-invoice text-sky-400"></i> Comprobante Ingreso: $${Number(reg.monto_total).toLocaleString()} COP
-                                </span>
-                                <span class="text-[10px] text-slate-500 block font-medium mt-0.5">${reg.fuente} - ${reg.fecha}</span>
+            let indFiltrados = [];
+            const rolVista = tabActual === 'ACCIONES' ? 'COMUN' : tabActual;
+
+            if (tabActual === 'ACCIONES') {
+                indFiltrados = listaIndividuales.filter(reg => {
+                    const esInteligente = String(reg.fuente || '').includes('Inteligente') || String(reg.detalles || '').includes('(Inteligente)') || String(reg.detalles || '').includes('(Excedente)');
+                    if (!esInteligente) return false;
+                    if (usuarioActual !== 'JULIAN') {
+                        const detUpper = String(reg.detalles || '').toUpperCase();
+                        return detUpper.includes('MADELEINE') || detUpper.includes(configGlobal.nombreU2.toUpperCase());
+                    }
+                    return true;
+                });
+            } else {
+                indFiltrados = listaIndividuales.filter(reg => {
+                    const detUpper = String(reg.detalles || '').toUpperCase();
+                    if (rolVista === 'COMUN') return detUpper.includes('COMUN') || detUpper.includes('COMÚN');
+                    if (rolVista === 'JULIAN') return detUpper.includes('JULIAN') || detUpper.includes('JULIÁN') || detUpper.includes(configGlobal.nombreU1.toUpperCase());
+                    if (rolVista === 'MADELEINE') return detUpper.includes('MADELEINE') || detUpper.includes(configGlobal.nombreU2.toUpperCase());
+                    return true;
+                });
+            }
+
+            if (indFiltrados.length === 0) {
+                contenedorIndividual.innerHTML = `<p class="text-xs text-[var(--text-muted)] italic text-center py-4">${tabActual === 'ACCIONES' ? 'No hay distribuciones individuales inteligentes registradas.' : `No hay ingresos individuales para ${rolVista === 'JULIAN' ? configGlobal.nombreU1 : rolVista === 'MADELEINE' ? configGlobal.nombreU2 : 'Comunes'}.`}</p>`;
+            } else {
+                contenedorIndividual.innerHTML = indFiltrados.map(reg => {
+                    let items = [];
+                    try { items = JSON.parse(reg.detalles); } catch(e) { items = [{ destino: reg.detalles, monto: reg.monto_total }]; }
+
+                    const esInteligente = String(reg.fuente || '').includes('Inteligente');
+                    const badgeTexto = esInteligente ? 'Distribución Inteligente' : 'Ingreso Directo';
+
+                    let htmlDetalles = items.map(i => `
+                        <div class="flex justify-between items-center text-xs py-1 border-b border-[var(--card-border)]">
+                            <span class="text-[var(--text-muted)] font-semibold">${i.destino}</span>
+                            <span class="font-mono text-emerald-400 font-bold">+$${Number(i.monto).toLocaleString()}</span>
+                        </div>
+                    `).join('');
+
+                    return `
+                        <div class="fintech-card rounded-2xl p-4 space-y-2 border-l-4 border-l-emerald-500">
+                            <div class="flex justify-between items-center border-b border-[var(--card-border)] pb-2">
+                                <div>
+                                    <span class="text-xs text-[var(--text-main)] font-bold uppercase">${reg.fuente} — $${Number(reg.monto_total).toLocaleString()}</span>
+                                    <span class="text-[10px] text-[var(--text-muted)] block">${reg.fecha}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded font-bold">${badgeTexto}</span>
+                                    <button onclick="eliminarComprobanteIngreso('${reg.id}')" class="text-[var(--text-muted)] hover:text-rose-400 p-1 text-xs cursor-pointer transition-transform hover:scale-110" title="Deshacer y Revertir"><i class="fa-solid fa-trash"></i></button>
+                                </div>
                             </div>
-                            <span class="text-[10px] bg-sky-500/10 text-sky-400 px-2.5 py-0.5 rounded-full border border-sky-500/20 font-bold">Oficial</span>
+                            <div class="space-y-1">${htmlDetalles}</div>
                         </div>
-                        <div class="space-y-1">
-                            ${htmlDetalles}
-                        </div>
-                    </div>
-                `;
-            }).join('');
+                    `;
+                }).join('');
+            }
+            setTimeout(inicializarEfectoDestello, 80);
         }
     </script>
 </body>
